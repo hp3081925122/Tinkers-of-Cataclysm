@@ -9,6 +9,7 @@ import org.hp.tinkers_of_cataclysm.modifier.AbyssBlastModifier;
 import org.hp.tinkers_of_cataclysm.modifier.AbyssalSacrificeModifier;
 import org.hp.tinkers_of_cataclysm.modifier.AncientMetalArmorModifier;
 import org.hp.tinkers_of_cataclysm.modifier.AncientSpearModifier;
+import org.hp.tinkers_of_cataclysm.modifier.BlackSteelModifier;
 import org.hp.tinkers_of_cataclysm.modifier.IgnitiumArmorMarkerModifier;
 import org.hp.tinkers_of_cataclysm.modifier.IgnitiumHelmetModifier;
 import org.hp.tinkers_of_cataclysm.modifier.IncineratorModifier;
@@ -81,6 +82,8 @@ public class Tinkers_of_cataclysm {
     public static final ModifierId WRATH_OF_DESERT_MODIFIER = new ModifierId(MODID, "wrath_of_the_desert");
     /** 远古金属盔甲部件的沙漠诅咒免疫词条。 */
     public static final ModifierId ANCIENT_METAL_ARMOR_MODIFIER = new ModifierId(MODID, "ancient_metal_armor");
+    /** 黑钢部件触发殆灭战锤终结效果的词条。 */
+    public static final ModifierId BLACK_STEEL_MODIFIER = new ModifierId(MODID, "black_steel");
 
     /** 注册本附属模组需要的静态匠魂词条。 */
     public Tinkers_of_cataclysm() {
@@ -115,5 +118,6 @@ public class Tinkers_of_cataclysm {
         event.registerStatic(ANCIENT_SPEAR_MODIFIER, new AncientSpearModifier());
         event.registerStatic(WRATH_OF_DESERT_MODIFIER, new WrathOfDesertModifier());
         event.registerStatic(ANCIENT_METAL_ARMOR_MODIFIER, new AncientMetalArmorModifier());
+        event.registerStatic(BLACK_STEEL_MODIFIER, new BlackSteelModifier());
     }
 }

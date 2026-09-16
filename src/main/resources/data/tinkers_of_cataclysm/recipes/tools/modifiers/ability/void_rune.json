@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "item": "cataclysm:void_core"
+    }
+  ],
+  "level": 1,
+  "result": "tinkers_of_cataclysm:void_rune",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/interactable/right"
+  }
+}

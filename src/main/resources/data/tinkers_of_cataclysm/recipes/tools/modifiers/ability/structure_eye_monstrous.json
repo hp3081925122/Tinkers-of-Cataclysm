@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:swappable_modifier",
+  "inputs": [
+    {
+      "item": "cataclysm:monstrous_eye"
+    }
+  ],
+  "result": {
+    "name": "tinkers_of_cataclysm:structure_eye",
+    "value": "cataclysm:monstrous_eye"
+  },
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/staffs"
+  }
+}

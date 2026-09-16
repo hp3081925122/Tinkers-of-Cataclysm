@@ -1,0 +1,43 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "item": "cataclysm:abyssal_egg"
+    }
+  ],
+  "level": 1,
+  "result": "tinkers_of_cataclysm:abyss_blast",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": [
+    {
+      "tag": "tconstruct:modifiable/ranged"
+    },
+    {
+      "tag": "tconstruct:modifiable/ammo"
+    },
+    {
+      "tag": "tconstruct:modifiable/ammo/thrown"
+    },
+    {
+      "type": "forge:intersection",
+      "children": [
+        {
+          "tag": "tconstruct:modifiable/durability"
+        },
+        {
+          "tag": "tconstruct:modifiable/interactable/charge"
+        },
+        [
+          {
+            "tag": "tconstruct:modifiable/melee/weapon"
+          },
+          {
+            "tag": "tconstruct:modifiable/harvest"
+          }
+        ]
+      ]
+    }
+  ]
+}

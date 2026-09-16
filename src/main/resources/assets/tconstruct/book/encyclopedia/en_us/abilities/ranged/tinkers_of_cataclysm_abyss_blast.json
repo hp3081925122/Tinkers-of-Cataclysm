@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tinkers_of_cataclysm:abyss_blast",
+  "text": [
+    {
+      "text": "When a thrown projectile or arrow hits a block or creature, summon an Abyss Blast."
+    },
+    {
+      "text": "Thrown projectiles deal damage equal to the holder's attack damage; arrows deal 30% of their original damage.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Single level",
+    "Requires 1 ability slot"
+  ]
+}

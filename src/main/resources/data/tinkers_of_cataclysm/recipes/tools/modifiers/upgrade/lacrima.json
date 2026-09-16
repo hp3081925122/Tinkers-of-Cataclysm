@@ -1,0 +1,20 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "item": "cataclysm:lacrima"
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "tinkers_of_cataclysm:lacrima",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": [
+    {
+      "tag": "tconstruct:modifiable/melee"
+    }
+  ]
+}

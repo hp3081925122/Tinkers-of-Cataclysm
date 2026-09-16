@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "cataclysm:koboleton_bone"
+  },
+  "material": "tinkers_of_cataclysm:koboleton_bone",
+  "needed": 1,
+  "value": 1
+}

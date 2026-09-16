@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "cataclysm:void_jaw"
+  },
+  "material": "tinkers_of_cataclysm:void_jaw",
+  "needed": 1,
+  "value": 1
+}

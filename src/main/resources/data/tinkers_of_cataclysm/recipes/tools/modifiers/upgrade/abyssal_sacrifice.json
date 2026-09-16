@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "item": "cataclysm:abyssal_sacrifice"
+    }
+  ],
+  "level": {
+    "max": 5
+  },
+  "result": "tinkers_of_cataclysm:abyssal_sacrifice",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/melee"
+  }
+}

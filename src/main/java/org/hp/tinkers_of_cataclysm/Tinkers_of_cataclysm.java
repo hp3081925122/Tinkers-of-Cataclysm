@@ -88,6 +88,8 @@ public class Tinkers_of_cataclysm {
     /** 注册本附属模组需要的静态匠魂词条。 */
     public Tinkers_of_cataclysm() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        // 注册灾变金属的独立熔融流体，供匠魂熔炼炉和浇注配方使用。
+        MoltenFluids.register(modEventBus);
         modEventBus.addListener(this::registerModifiers);
         CursiumNetwork.register();
     }

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "amount": 90,
+    "tag": "tinkers_of_cataclysm:molten_ancient_metal"
+  },
+  "output": "tinkers_of_cataclysm:ancient_metal",
+  "temperature": 950
+}

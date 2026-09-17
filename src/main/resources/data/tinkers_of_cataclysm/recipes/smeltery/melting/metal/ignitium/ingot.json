@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "cataclysm:ignitium_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tinkers_of_cataclysm:molten_ignitium"
+  },
+  "temperature": 1250,
+  "time": 74
+}

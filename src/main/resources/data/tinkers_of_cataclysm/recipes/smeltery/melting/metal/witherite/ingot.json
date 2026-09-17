@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "cataclysm:witherite_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tinkers_of_cataclysm:molten_witherite"
+  },
+  "temperature": 1250,
+  "time": 74
+}

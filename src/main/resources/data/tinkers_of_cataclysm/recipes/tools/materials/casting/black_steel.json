@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "amount": 90,
+    "tag": "tinkers_of_cataclysm:molten_black_steel"
+  },
+  "output": "tinkers_of_cataclysm:black_steel",
+  "temperature": 950
+}

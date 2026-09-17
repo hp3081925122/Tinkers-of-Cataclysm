@@ -36,5 +36,10 @@
   "modifier.tinkers_of_cataclysm.abyssal_sacrifice.description": "Damage upgrade: Each melee attack gives the target Abyssal Curse matching the upgrade level, up to level V, for 5 seconds.",
   "modifier.tinkers_of_cataclysm.witherite_armor": "Harbinger Firepower",
   "modifier.tinkers_of_cataclysm.witherite_armor.flavor": "Lock on and unleash firepower",
-  "modifier.tinkers_of_cataclysm.witherite_armor.description": "Armor trait: Mark targets when you attack or take creature damage; every 2 seconds, fire missiles or lasers at nearby marked enemies at a 1:3 ratio. Each trait level deals 30% of the player's attack damage."
+  "modifier.tinkers_of_cataclysm.witherite_armor.description": "Armor trait: Mark targets when you attack or take creature damage; every 2 seconds, fire missiles or lasers at nearby marked enemies at a 1:3 ratio. Each trait level deals 30% of the player's attack damage.",
+  "fluid_type.tinkers_of_cataclysm.molten_ancient_metal": "Molten Ancient Metal",
+  "fluid_type.tinkers_of_cataclysm.molten_black_steel": "Molten Black Steel",
+  "fluid_type.tinkers_of_cataclysm.molten_cursium": "Molten Cursium",
+  "fluid_type.tinkers_of_cataclysm.molten_ignitium": "Molten Ignitium",
+  "fluid_type.tinkers_of_cataclysm.molten_witherite": "Molten Witherite"
 }

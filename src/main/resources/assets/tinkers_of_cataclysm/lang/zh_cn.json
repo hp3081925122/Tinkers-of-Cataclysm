@@ -16,7 +16,7 @@
   "modifier.tinkers_of_cataclysm.ancient_metal_armor.description": "盔甲部件：免疫沙漠诅咒效果。",
   "modifier.tinkers_of_cataclysm.black_steel": "殆灭战锤",
   "modifier.tinkers_of_cataclysm.black_steel.flavor": "释放战锤的终结一击",
-  "modifier.tinkers_of_cataclysm.black_steel.description": "黑钢部件：跳劈或投射物命中时触发殆灭战锤的终结效果；伤害受最终词条等级影响，投射物触发时伤害减半。穿戴的黑钢盔甲部件会计入最终等级。",
+  "modifier.tinkers_of_cataclysm.black_steel.description": "黑钢部件：跳劈或投射物命中时触发范围伤害；伤害受最终词条等级影响，投射物触发时伤害减半。穿戴的黑钢盔甲部件会计入最终等级。",
   "modifier.tinkers_of_cataclysm.koboleton_bone": "缴械",
   "modifier.tinkers_of_cataclysm.koboleton_bone.flavor": "夺走敌人的武器",
   "modifier.tinkers_of_cataclysm.koboleton_bone.description": "顶端部件：近战命中时有30%概率使目标主手物品掉落。",
@@ -95,5 +95,10 @@
   "modifier.tinkers_of_cataclysm.witherite_armor.description": "盔甲词条：攻击或受到生物伤害时标记目标；每2秒向附近已标记敌人发射导弹或激光，出现比例为1:3。每个词条等级使伤害增加玩家攻击力的30%。",
   "message.tinkers_of_cataclysm.structure_eye.no_target": "这把手杖没有有效的结构定位目标，请重新使用一只定位之眼进行强化。",
   "message.tinkers_of_cataclysm.structure_eye.not_found": "当前维度附近找不到%s。",
-  "message.tinkers_of_cataclysm.structure_eye.no_safe_position": "找到了%s，但附近没有安全落点。"
+  "message.tinkers_of_cataclysm.structure_eye.no_safe_position": "找到了%s，但附近没有安全落点。",
+  "fluid_type.tinkers_of_cataclysm.molten_ancient_metal": "熔融远古金属",
+  "fluid_type.tinkers_of_cataclysm.molten_black_steel": "熔融黑钢",
+  "fluid_type.tinkers_of_cataclysm.molten_cursium": "熔融咒魂",
+  "fluid_type.tinkers_of_cataclysm.molten_ignitium": "熔融腾炎",
+  "fluid_type.tinkers_of_cataclysm.molten_witherite": "熔融凋零合金"
 }

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "amount": 90,
+    "tag": "tinkers_of_cataclysm:molten_ignitium"
+  },
+  "output": "tinkers_of_cataclysm:ignitium",
+  "temperature": 1250
+}

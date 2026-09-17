@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "cataclysm:cursium_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tinkers_of_cataclysm:molten_cursium"
+  },
+  "temperature": 1250,
+  "time": 74
+}

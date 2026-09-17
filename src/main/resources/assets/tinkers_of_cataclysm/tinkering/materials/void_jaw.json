@@ -5,7 +5,8 @@
     "rock"
   ],
   "generator": {
-    "supported_stats": [
+    "ignoreMaterialStats": false,
+    "supportedStats": [
       "tconstruct:arrow_head"
     ],
     "transformer": {
@@ -23,5 +24,6 @@
         ]
       }
     }
-  }
+  },
+  "luminosity": 0
 }

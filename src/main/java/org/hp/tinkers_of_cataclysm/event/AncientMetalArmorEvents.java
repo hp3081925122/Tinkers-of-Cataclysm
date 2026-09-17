@@ -35,7 +35,7 @@ public final class AncientMetalArmorEvents {
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
-        if (!entity.level().isClientSide
+        if (!entity.getLevel().isClientSide
                 && entity.hasEffect(ModEffect.EFFECTCURSE_OF_DESERT.get())
                 && hasAncientMetalArmor(entity)) {
             entity.removeEffect(ModEffect.EFFECTCURSE_OF_DESERT.get());

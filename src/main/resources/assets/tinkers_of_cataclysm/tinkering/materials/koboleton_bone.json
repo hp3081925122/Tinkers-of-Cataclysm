@@ -4,7 +4,8 @@
     "bone"
   ],
   "generator": {
-    "supported_stats": [
+    "ignoreMaterialStats": false,
+    "supportedStats": [
       "tconstruct:head",
       "tconstruct:handle",
       "tconstruct:binding",
@@ -36,5 +37,6 @@
         ]
       }
     }
-  }
+  },
+  "luminosity": 0
 }

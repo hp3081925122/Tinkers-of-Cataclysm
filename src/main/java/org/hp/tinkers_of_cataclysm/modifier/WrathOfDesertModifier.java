@@ -1,6 +1,6 @@
 package org.hp.tinkers_of_cataclysm.modifier;
 
-import com.github.L_Ender.cataclysm.config.CMCommonConfig;
+import com.github.L_Ender.cataclysm.config.CMConfig;
 import com.github.L_Ender.cataclysm.entity.projectile.Cursed_Sandstorm_Entity;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -19,7 +19,7 @@ import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
+import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
 
 import java.util.List;
 import java.util.Optional;
@@ -44,21 +44,21 @@ public class WrathOfDesertModifier extends Modifier implements ProjectileLaunchM
     /** 匠魂弓发射主箭时，生成三枚灾变原生诅咒沙暴弹。 */
     @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
-                                   Projectile projectile, AbstractArrow arrow, ModDataNBT persistentData,
+                                   Projectile projectile, AbstractArrow arrow, NamespacedNBT persistentData,
                                    boolean primary) {
-        if (projectile.level().isClientSide || arrow == null || !primary
+        if (projectile.getLevel().isClientSide || arrow == null || !primary
                 || !tool.hasTag(TinkerTags.Items.BOWS)) {
             return;
         }
 
-        Level level = projectile.level();
+        Level level = projectile.getLevel();
         LivingEntity target = findLookTarget(level, shooter);
         if (target != null && target.isAlliedTo(shooter)) {
             target = null;
         }
 
         float pitchRadians = shooter.getXRot() * Mth.DEG_TO_RAD;
-        float damage = (float) CMCommonConfig.WrathOfTheDesert.damage;
+        float damage = (float) CMConfig.CursedSandstormDamage;
         for (int index = 0; index < PROJECTILE_COUNT; index++) {
             int spreadIndex = index - PROJECTILE_COUNT / 2;
             float spreadRadians = (shooter.getYRot() + spreadIndex * SPREAD_ANGLE) * Mth.DEG_TO_RAD;

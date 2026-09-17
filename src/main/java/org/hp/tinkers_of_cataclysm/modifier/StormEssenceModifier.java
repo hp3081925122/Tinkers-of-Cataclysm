@@ -1,14 +1,15 @@
 package org.hp.tinkers_of_cataclysm.modifier;
 
-import com.github.L_Ender.cataclysm.entity.effect.Lightning_Storm_Entity;
+import com.github.L_Ender.cataclysm.entity.effect.Boltstrike_Entity;
 import com.github.L_Ender.cataclysm.entity.effect.ScreenShake_Entity;
-import com.github.L_Ender.cataclysm.entity.projectile.Spark_Entity;
 import com.github.L_Ender.cataclysm.init.ModParticle;
 import com.mojang.logging.LogUtils;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -18,20 +19,26 @@ import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
-import slimeknights.tconstruct.tools.entity.ThrownTool;
+import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /** 为匠魂投掷物复刻灾变掣雷巨锤的雷暴命中效果。 */
 public class StormEssenceModifier extends Modifier implements ProjectileHitModifierHook {
     /** 中心雷暴使用投掷者攻击力的 100%。 */
     private static final float CENTRAL_DAMAGE_MULTIPLIER = 1.0F;
-    /** 周围地面电弧使用投掷者攻击力的 40%。 */
+    /** 周围八个伤害区域使用投掷者攻击力的 40%。 */
     private static final float ARC_DAMAGE_MULTIPLIER = 0.4F;
-    /** 灾变掣雷巨锤原生生成八道环形电弧。 */
+    /** 命中点周围生成八个范围伤害区域。 */
     private static final int ARC_COUNT = 8;
-    /** 灾变掣雷巨锤原生电弧每隔 45 度发射一道。 */
+    /** 八个范围伤害区域均匀分布在命中点周围。 */
     private static final float ARC_ANGLE_STEP = 45.0F;
+    /** 范围伤害区域距离命中点的方块距离。 */
+    private static final double ARC_DISTANCE = 3.0D;
+    /** 范围伤害区域的半径。 */
+    private static final double ARC_RADIUS = 1.0D;
     /** 多重投掷共用的雷暴触发冷却，时长为 1 秒。 */
     private static final int COOLDOWN_TICKS = 20;
     /** 保存在投掷者上的雷暴触发冷却键。 */
@@ -45,11 +52,11 @@ public class StormEssenceModifier extends Modifier implements ProjectileHitModif
         hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT);
     }
 
-    /** 投掷物命中生物时，在命中点生成中心雷暴和环形地面电弧。 */
+    /** 投掷物命中生物时，在命中点触发中心雷暴和周围范围伤害。 */
     @Override
-    public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData,
+    public boolean onProjectileHitEntity(ModifierNBT modifiers, NamespacedNBT persistentData,
                                          ModifierEntry modifier, Projectile projectile, EntityHitResult hitResult,
-                                         LivingEntity shooter, LivingEntity target, boolean targetBlocked) {
+                                         LivingEntity shooter, LivingEntity target) {
         // 记录命中钩子是否已经收到匠魂投掷物事件。
         LOGGER.debug("Storm essence projectile hit hook invoked for entity hit: projectile={}, shooterPresent={}",
                 projectile.getId(), shooter != null);
@@ -59,24 +66,25 @@ public class StormEssenceModifier extends Modifier implements ProjectileHitModif
         return false;
     }
 
-    /** 投掷物命中方块时，在命中点生成中心雷暴和环形地面电弧。 */
+    /** 投掷物命中方块时，在命中点触发中心雷暴和周围范围伤害。 */
     @Override
-    public void onProjectileHitBlock(ModifierNBT modifiers, ModDataNBT persistentData,
+    public boolean onProjectileHitBlock(ModifierNBT modifiers, NamespacedNBT persistentData,
                                      ModifierEntry modifier, Projectile projectile, BlockHitResult hitResult,
                                      LivingEntity shooter) {
         // 记录方块命中钩子是否已经收到匠魂投掷物事件。
         LOGGER.debug("Storm essence projectile hit hook invoked for block hit: projectile={}, shooterPresent={}",
                 projectile.getId(), shooter != null);
         spawnStorm(projectile, hitResult.getLocation(), shooter);
+        return false;
     }
 
-    /** 只为匠魂投掷词条生成灾变原生雷暴实体，避免影响普通弓箭等其他投射物。 */
+    /** 只为匠魂投掷词条生成雷暴和范围伤害，避免影响普通弓箭等其他投射物。 */
     private static void spawnStorm(Projectile projectile, Vec3 hitPosition, LivingEntity shooter) {
-        if (!(projectile instanceof ThrownTool) || shooter == null || projectile.level().isClientSide) {
+        if (shooter == null || projectile.getLevel().isClientSide) {
             return;
         }
 
-        ServerLevel level = (ServerLevel) projectile.level();
+        ServerLevel level = (ServerLevel) projectile.getLevel();
         long gameTime = level.getGameTime();
         long cooldownUntil = shooter.getPersistentData().getLong(COOLDOWN_KEY);
         if (gameTime < cooldownUntil) {
@@ -91,27 +99,35 @@ public class StormEssenceModifier extends Modifier implements ProjectileHitModif
         float centralDamage = attackDamage * CENTRAL_DAMAGE_MULTIPLIER;
         float arcDamage = attackDamage * ARC_DAMAGE_MULTIPLIER;
 
-        // 使用灾变掣雷巨锤原生的八方向角度和电弧投射参数。
-        for (int index = 0; index < ARC_COUNT; index++) {
-            double angle = Math.toRadians(index * ARC_ANGLE_STEP);
-            Spark_Entity spark = new Spark_Entity(level, shooter);
-            spark.setPos(hitPosition.x, hitPosition.y + 0.1D, hitPosition.z);
-            spark.setAreaDamage(arcDamage);
-            spark.setDamage(arcDamage);
-            spark.setAreaRadius(1.0F);
-            spark.shoot(Math.cos(angle), 0.125D, Math.sin(angle), 1.0F, 5.0F);
-            level.addFreshEntity(spark);
-        }
-
-        // 使用灾变掣雷巨锤原生的中心雷暴实体和屏幕震动表现。
-        Lightning_Storm_Entity lightning = new Lightning_Storm_Entity(
+        // 1.19.2 使用灾变原生落雷实体承载中心雷暴伤害和视觉表现。
+        Boltstrike_Entity lightning = new Boltstrike_Entity(
                 level, hitPosition.x, hitPosition.y, hitPosition.z, projectile.getYRot(),
-                -9, centralDamage, 0.0F, shooter, 3.0F);
+                -9, centralDamage, shooter);
         level.addFreshEntity(lightning);
         ScreenShake_Entity.ScreenShake(level, hitPosition, 25.0F, 0.03F, 0, 20);
 
-        // 将灾变掣雷巨锤命中时的爆裂闪电粒子同步给附近客户端。
-        level.sendParticles(ModParticle.LIGHTNING_EXPLODE.get(), hitPosition.x, hitPosition.y,
+        // 目标版本没有 Spark_Entity，因此用八个范围伤害点保留电弧的伤害覆盖范围。
+        Set<LivingEntity> damagedEntities = new HashSet<>();
+        DamageSource damageSource = DamageSource.mobAttack(shooter);
+        for (int index = 0; index < ARC_COUNT; index++) {
+            double angle = Math.toRadians(index * ARC_ANGLE_STEP);
+            double arcX = hitPosition.x + Math.cos(angle) * ARC_DISTANCE;
+            double arcZ = hitPosition.z + Math.sin(angle) * ARC_DISTANCE;
+            AABB damageBox = new AABB(
+                    arcX - ARC_RADIUS, hitPosition.y - ARC_RADIUS, arcZ - ARC_RADIUS,
+                    arcX + ARC_RADIUS, hitPosition.y + ARC_RADIUS, arcZ + ARC_RADIUS);
+            for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, damageBox,
+                    entity -> entity != shooter && entity.isAlive())) {
+                if (damagedEntities.add(target)) {
+                    target.hurt(damageSource, arcDamage);
+                }
+            }
+            level.sendParticles(ModParticle.SHOCK_WAVE.get(), arcX, hitPosition.y + 0.1D, arcZ,
+                    1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+
+        // 将灾变 1.19.2 的冲击波粒子同步给附近客户端。
+        level.sendParticles(ModParticle.SHOCK_WAVE.get(), hitPosition.x, hitPosition.y,
                 hitPosition.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         LOGGER.debug("Storm essence triggered: projectile={}, shooter={}, centralDamage={}, arcDamage={}",
                 projectile.getId(), shooter.getId(), centralDamage, arcDamage);

@@ -32,11 +32,11 @@ public class AncientSpearModifier extends NoLevelsModifier implements GeneralInt
         if (source != InteractionSource.LEFT_CLICK || hand != InteractionHand.MAIN_HAND || tool.isBroken()) {
             return InteractionResult.PASS;
         }
-        if (player.level().isClientSide) {
+        if (player.getLevel().isClientSide) {
             return InteractionResult.CONSUME;
         }
 
-        Level level = player.level();
+        Level level = player.getLevel();
         float yawRadians = player.getYRot() * Mth.DEG_TO_RAD;
         float pitchRadians = player.getXRot() * Mth.DEG_TO_RAD;
         double directionX = -Mth.sin(yawRadians) * Mth.cos(pitchRadians);

@@ -1,7 +1,6 @@
 package org.hp.tinkers_of_cataclysm.event;
 
 import com.github.L_Ender.cataclysm.init.ModEffect;
-import com.github.L_Ender.lionfishapi.server.event.StandOnFluidEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -36,15 +35,16 @@ public final class IgnitiumArmorEvents {
         return ToolStack.from(stack).getModifierLevel(modifierId);
     }
 
-    // 复刻灾变腾炎靴子在熔岩和流动熔岩上的站立效果。
+    // 在目标版本没有 Lionfish 的站立流体事件，因此在生物刻更新中锁定腾炎靴子的熔岩漂浮高度。
     @SubscribeEvent
-    public static void onStandOnFluid(StandOnFluidEvent event) {
+    public static void onLivingTick(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
         ItemStack boots = entity.getItemBySlot(EquipmentSlot.FEET);
         if (getModifierLevel(boots, Tinkers_of_cataclysm.IGNITIUM_BOOTS_MODIFIER) > 0
                 && !entity.isShiftKeyDown()
-                && (event.getFluidState().is(Fluids.LAVA) || event.getFluidState().is(Fluids.FLOWING_LAVA))) {
-            event.setCanceled(true);
+                && entity.isInLava()) {
+            entity.setDeltaMovement(entity.getDeltaMovement().x, 0.0D, entity.getDeltaMovement().z);
+            entity.setOnGround(true);
         }
     }
 
@@ -78,7 +78,7 @@ public final class IgnitiumArmorEvents {
     // 处理穿戴腾炎头盔的攻击者，命中时有概率给目标施加炽热烙印。
     @SubscribeEvent
     public static void onHelmetAttack(LivingHurtEvent event) {
-        if (event.getEntity().level().isClientSide
+        if (event.getEntity().getLevel().isClientSide
                 || !(event.getSource().getEntity() instanceof LivingEntity attacker)
                 || attacker == event.getEntity()) {
             return;

@@ -27,7 +27,7 @@ public class LacrimaModifier extends Modifier implements MeleeHitModifierHook {
                               float damage) {
         LivingEntity attacker = context.getAttacker();
         // 词条效果只在服务端结算，避免客户端重复生成雷霆和伤害。
-        if (attacker.level().isClientSide) {
+        if (attacker.getLevel().isClientSide) {
             return;
         }
 
@@ -37,7 +37,7 @@ public class LacrimaModifier extends Modifier implements MeleeHitModifierHook {
             return;
         }
 
-        Level level = attacker.level();
+        Level level = attacker.getLevel();
         // 在目标位置创建原版雷霆实体，保留雷霆的视觉和音效表现。
         LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
         if (lightning == null) {
@@ -52,6 +52,6 @@ public class LacrimaModifier extends Modifier implements MeleeHitModifierHook {
         // 伤害由词条手动施加，因为仅显示雷霆不会执行原版雷霆伤害。
         float thunderDamage = 3.0F
                 + (float) (attacker.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.2D);
-        target.hurt(target.damageSources().lightningBolt(), thunderDamage);
+        target.hurt(net.minecraft.world.damagesource.DamageSource.LIGHTNING_BOLT, thunderDamage);
     }
 }

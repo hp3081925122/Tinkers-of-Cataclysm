@@ -1,6 +1,6 @@
 package org.hp.tinkers_of_cataclysm.modifier;
 
-import com.github.L_Ender.cataclysm.client.particle.Options.RingParticleOptions;
+import com.github.L_Ender.cataclysm.client.particle.RingParticle;
 import com.github.L_Ender.cataclysm.entity.effect.ScreenShake_Entity;
 import com.github.L_Ender.cataclysm.init.ModParticle;
 import net.minecraft.sounds.SoundEvents;
@@ -26,10 +26,9 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
+import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
-import slimeknights.tconstruct.tools.entity.ThrownTool;
 
 import java.util.List;
 
@@ -56,7 +55,7 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context,
                               float damage) {
         LivingEntity attacker = context.getAttacker();
-        if (attacker.level().isClientSide || !context.isCritical() || alreadyTriggeredThisTick(attacker)) {
+        if (attacker.getLevel().isClientSide || !context.isCritical() || alreadyTriggeredThisTick(attacker)) {
             return;
         }
 
@@ -66,28 +65,26 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
 
     /** 投射物命中生物时触发一次减半伤害的殆灭战锤终结效果。 */
     @Override
-    public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData,
+    public boolean onProjectileHitEntity(ModifierNBT modifiers, NamespacedNBT persistentData,
                                          ModifierEntry modifier, Projectile projectile, EntityHitResult hitResult,
-                                         LivingEntity shooter, LivingEntity target, boolean targetBlocked) {
+                                         LivingEntity shooter, LivingEntity target) {
         triggerProjectileEffect(projectile, hitResult.getLocation(), shooter, modifier.getLevel());
         return false;
     }
 
     /** 投射物命中方块时触发一次减半伤害的殆灭战锤终结效果。 */
     @Override
-    public void onProjectileHitBlock(ModifierNBT modifiers, ModDataNBT persistentData,
+    public boolean onProjectileHitBlock(ModifierNBT modifiers, NamespacedNBT persistentData,
                                      ModifierEntry modifier, Projectile projectile, BlockHitResult hitResult,
                                      LivingEntity shooter) {
         triggerProjectileEffect(projectile, hitResult.getLocation(), shooter, modifier.getLevel());
+        return false;
     }
 
     /** 校验投射物类型并在命中点生成终结效果。 */
     private static void triggerProjectileEffect(Projectile projectile, Vec3 hitPosition,
                                                 LivingEntity shooter, int weaponLevel) {
-        if (!(projectile instanceof AbstractArrow) && !(projectile instanceof ThrownTool)) {
-            return;
-        }
-        if (shooter == null || projectile.level().isClientSide) {
+        if (shooter == null || projectile.getLevel().isClientSide) {
             return;
         }
 
@@ -98,11 +95,11 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
     /** 生成殆灭战锤的终结音效、环形粒子、屏幕震动和范围伤害。 */
     private static void triggerFinalEffect(LivingEntity attacker, Vec3 center,
                                            int finalLevel, boolean ranged) {
-        if (finalLevel <= 0 || attacker.level().isClientSide) {
+        if (finalLevel <= 0 || attacker.getLevel().isClientSide) {
             return;
         }
 
-        Level level = attacker.level();
+        Level level = attacker.getLevel();
         float damage = (float) (attacker.getAttributeValue(Attributes.ATTACK_DAMAGE)
                 * DAMAGE_PER_LEVEL * finalLevel * (ranged ? RANGED_DAMAGE_MULTIPLIER : 1.0F));
 
@@ -113,8 +110,9 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
 
         // 通过服务端同步灾变原生环形粒子，复刻殆灭战锤的落地视觉效果。
         if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
-            serverLevel.sendParticles(new RingParticleOptions(0.0F, (float) Math.PI / 2.0F,
-                    30, 86, 236, 204, 1.0F, 85.0F, false, 0), center.x, center.y + 0.03D,
+            serverLevel.sendParticles(new RingParticle.RingData(0.0F, (float) Math.PI / 2.0F,
+                    30, 86.0F, 236.0F, 204.0F, 1.0F, 85.0F, false,
+                    RingParticle.EnumRingBehavior.GROW), center.x, center.y + 0.03D,
                     center.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
 
@@ -123,7 +121,7 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area,
                 target -> target != attacker && target.isAlive());
         for (LivingEntity target : targets) {
-            target.hurt(level.damageSources().mobAttack(attacker), damage);
+            target.hurt(net.minecraft.world.damagesource.DamageSource.mobAttack(attacker), damage);
         }
     }
 
@@ -147,7 +145,7 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
 
     /** 记录本刻已触发的跳劈，避免同一次范围攻击重复生成效果。 */
     private static boolean alreadyTriggeredThisTick(LivingEntity attacker) {
-        long gameTime = attacker.level().getGameTime();
+        long gameTime = attacker.getLevel().getGameTime();
         long lastTrigger = attacker.getPersistentData().getLong(LAST_MELEE_TRIGGER_KEY);
         if (lastTrigger == gameTime) {
             return true;

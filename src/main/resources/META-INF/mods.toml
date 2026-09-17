@@ -26,34 +26,20 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "cataclysm"
 mandatory = true
-versionRange = "[0,)"
+versionRange = "[2.46,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "tconstruct"
 mandatory = true
-versionRange = "[0,)"
+versionRange = "[3.8.5.58,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "mantle"
 mandatory = true
-versionRange = "[0,)"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies."${mod_id}"]]
-modId = "curios"
-mandatory = true
-versionRange = "[0,)"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies."${mod_id}"]]
-modId = "lionfishapi"
-mandatory = true
-versionRange = "[0,)"
+versionRange = "[1.10.48,)"
 ordering = "AFTER"
 side = "BOTH"

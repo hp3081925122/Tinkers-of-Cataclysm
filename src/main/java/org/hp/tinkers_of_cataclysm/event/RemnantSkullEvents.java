@@ -33,14 +33,14 @@ public final class RemnantSkullEvents {
     @SubscribeEvent
     public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity targeter = event.getEntity();
-        if (targeter.level().isClientSide || !(event.getNewTarget() instanceof Player player)
+        if (targeter.getLevel().isClientSide || !(event.getNewTarget() instanceof Player player)
                 || targeter == player || !hasRemnantSkull(player)) {
             return;
         }
 
         // 冷却字段保存在佩戴者身上，避免多个生物同时索敌时重复触发。
         CompoundTag persistentData = player.getPersistentData();
-        long gameTime = player.level().getGameTime();
+        long gameTime = player.getLevel().getGameTime();
         if (persistentData.getLong(COOLDOWN_KEY) > gameTime
                 || player.getRandom().nextFloat() >= TRIGGER_CHANCE) {
             return;

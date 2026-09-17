@@ -5,7 +5,7 @@
   },
   "result": {
     "amount": 90,
-    "tag": "tinkers_of_cataclysm:molten_ancient_metal"
+    "fluid": "tinkers_of_cataclysm:molten_ancient_metal"
   },
   "temperature": 950,
   "time": 65

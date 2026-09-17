@@ -28,7 +28,7 @@ public class KoboletonBoneModifier extends NoLevelsModifier implements MeleeHitM
                               float damage) {
         LivingEntity attacker = context.getAttacker();
         // 词条效果只在服务端结算，避免客户端重复生成掉落物。
-        if (attacker.level().isClientSide) {
+        if (attacker.getLevel().isClientSide) {
             return;
         }
 

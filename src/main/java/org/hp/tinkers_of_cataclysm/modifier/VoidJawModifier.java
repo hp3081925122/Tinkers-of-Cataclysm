@@ -16,7 +16,7 @@ import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
+import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 
 import java.util.ArrayList;
@@ -41,19 +41,20 @@ public class VoidJawModifier extends Modifier implements ProjectileHitModifierHo
 
     /** 箭矢命中生物时，在命中点复刻虚空散射箭效果。 */
     @Override
-    public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData,
+    public boolean onProjectileHitEntity(ModifierNBT modifiers, NamespacedNBT persistentData,
                                          ModifierEntry modifier, Projectile projectile, EntityHitResult hitResult,
-                                         LivingEntity shooter, LivingEntity target, boolean targetBlocked) {
+                                         LivingEntity shooter, LivingEntity target) {
         spawnVoidScatter(projectile, hitResult.getLocation(), Direction.UP, hitResult.getEntity(), shooter);
         return false;
     }
 
     /** 箭矢命中方块时，在命中点复刻虚空散射箭效果。 */
     @Override
-    public void onProjectileHitBlock(ModifierNBT modifiers, ModDataNBT persistentData,
+    public boolean onProjectileHitBlock(ModifierNBT modifiers, NamespacedNBT persistentData,
                                      ModifierEntry modifier, Projectile projectile, BlockHitResult hitResult,
                                      LivingEntity shooter) {
         spawnVoidScatter(projectile, hitResult.getLocation(), hitResult.getDirection(), null, shooter);
+        return false;
     }
 
     /** 在命中位置生成灾变原生虚空尖刺实体。 */
@@ -62,11 +63,11 @@ public class VoidJawModifier extends Modifier implements ProjectileHitModifierHo
                                          LivingEntity shooter) {
         if (!(projectile instanceof AbstractArrow arrow)
                 || shooter == null
-                || projectile.level().isClientSide) {
+                || projectile.getLevel().isClientSide) {
             return;
         }
 
-        ServerLevel level = (ServerLevel) projectile.level();
+        ServerLevel level = (ServerLevel) projectile.getLevel();
         float shardDamage = (float) (arrow.getBaseDamage() * DAMAGE_MULTIPLIER);
 
         // 复刻灾变虚空散射箭原生的十七枚尖刺方向和速度。

@@ -5,7 +5,7 @@
   },
   "result": {
     "amount": 90,
-    "tag": "tinkers_of_cataclysm:molten_black_steel"
+    "fluid": "tinkers_of_cataclysm:molten_black_steel"
   },
   "temperature": 950,
   "time": 65

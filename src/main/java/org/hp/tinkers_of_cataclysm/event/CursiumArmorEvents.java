@@ -5,7 +5,6 @@ import com.github.L_Ender.cataclysm.init.ModItems;
 import com.github.L_Ender.cataclysm.init.ModParticle;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -59,14 +58,14 @@ public final class CursiumArmorEvents {
 
     /** 复刻灾变咒魂头盔的范围发光技能和十秒冷却。 */
     private static void activateHelmet(Player player) {
-        if (player.level().isClientSide
+        if (player.getLevel().isClientSide
                 || getModifierLevel(player.getItemBySlot(EquipmentSlot.HEAD), Tinkers_of_cataclysm.CURSIUM_HELMET_MODIFIER) <= 0
                 || player.getCooldowns().isOnCooldown(ModItems.CURSIUM_HELMET.get())) {
             return;
         }
 
         boolean targetFound = false;
-        for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
+        for (LivingEntity target : player.getLevel().getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(HELMET_RANGE), entity -> entity != player)) {
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOWING_DURATION));
             targetFound = true;
@@ -79,8 +78,8 @@ public final class CursiumArmorEvents {
 
     /** 复刻灾变咒魂靴子的地面后撤技能和十秒冷却。 */
     private static void activateBoots(Player player) {
-        if (player.level().isClientSide
-                || !player.onGround()
+        if (player.getLevel().isClientSide
+                || !player.isOnGround()
                 || getModifierLevel(player.getItemBySlot(EquipmentSlot.FEET), Tinkers_of_cataclysm.CURSIUM_BOOTS_MODIFIER) <= 0
                 || player.getCooldowns().isOnCooldown(ModItems.CURSIUM_BOOTS.get())) {
             return;
@@ -99,7 +98,7 @@ public final class CursiumArmorEvents {
     /** 复刻灾变咒魂胸甲的死亡复生条件和五秒幽灵形态。 */
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
-        if (!event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+        if (!event.getSource().isBypassInvul()
                 && tryCursiumChestplateRebirth(event.getEntity())) {
             event.setCanceled(true);
         }
@@ -108,7 +107,7 @@ public final class CursiumArmorEvents {
     /** 在服务端执行咒魂胸甲的复生、无敌、虚弱和视觉反馈。 */
     private static boolean tryCursiumChestplateRebirth(LivingEntity living) {
         ItemStack chestplate = living.getItemBySlot(EquipmentSlot.CHEST);
-        Level level = living.level();
+        Level level = living.getLevel();
         if (!(level instanceof ServerLevel serverLevel)
                 || getModifierLevel(chestplate, Tinkers_of_cataclysm.CURSIUM_CHESTPLATE_MODIFIER) <= 0
                 || living.hasEffect(ModEffect.EFFECTGHOST_SICKNESS.get())
@@ -121,7 +120,7 @@ public final class CursiumArmorEvents {
                 living.getSoundSource(), 1.25F, 1.0F);
         living.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 0));
         living.addEffect(new MobEffectInstance(ModEffect.EFFECTGHOST_FORM.get(), 100, 0, false, true, true));
-        serverLevel.sendParticles(ModParticle.CURSED_ALGIZ.get(), living.getX(), living.getY() + 3.0D,
+        serverLevel.sendParticles(ModParticle.CURSED_FLAME.get(), living.getX(), living.getY() + 3.0D,
                 living.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
         return true;
     }
@@ -134,11 +133,11 @@ public final class CursiumArmorEvents {
             return;
         }
 
-        if (event.getSource().is(DamageTypeTags.IS_PROJECTILE)) {
+        if (event.getSource().isProjectile()) {
             if (wearer.getRandom().nextFloat() < 0.15F) {
                 event.setCanceled(true);
             }
-        } else if (!event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+        } else if (!event.getSource().isBypassInvul()
                 && wearer.getRandom().nextFloat() < 0.08F) {
             event.setCanceled(true);
         }

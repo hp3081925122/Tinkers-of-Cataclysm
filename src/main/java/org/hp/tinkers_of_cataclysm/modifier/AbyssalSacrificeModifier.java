@@ -30,7 +30,7 @@ public class AbyssalSacrificeModifier extends Modifier implements MeleeHitModifi
                               float damage) {
         LivingEntity target = context.getLivingTarget();
         // 词条效果只在服务端结算，避免客户端重复同步药水效果。
-        if (context.getAttacker().level().isClientSide || target == null || !target.isAlive()) {
+        if (context.getAttacker().getLevel().isClientSide || target == null || !target.isAlive()) {
             return;
         }
 

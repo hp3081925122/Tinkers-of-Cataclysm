@@ -1,6 +1,6 @@
 package org.hp.tinkers_of_cataclysm.modifier;
 
-import com.github.L_Ender.cataclysm.config.CMCommonConfig;
+import com.github.L_Ender.cataclysm.config.CMConfig;
 import com.github.L_Ender.cataclysm.entity.effect.Flame_Strike_Entity;
 import com.github.L_Ender.cataclysm.entity.effect.ScreenShake_Entity;
 import com.github.L_Ender.cataclysm.init.ModSounds;
@@ -65,7 +65,7 @@ public class IncineratorModifier extends NoLevelsModifier implements GeneralInte
     /** 蓄力达到三秒时播放灾变原本的蓄力完成音效。 */
     @Override
     public void onUsingTick(IToolStackView tool, ModifierEntry modifier, LivingEntity entity, int timeLeft) {
-        if (!entity.level().isClientSide && getUseDuration(tool, modifier) - timeLeft == CHARGE_TICKS) {
+        if (!entity.getLevel().isClientSide && getUseDuration(tool, modifier) - timeLeft == CHARGE_TICKS) {
             entity.playSound(ModSounds.FLAME_BURST.get(), 1.0F, 1.0F);
         }
     }
@@ -73,12 +73,12 @@ public class IncineratorModifier extends NoLevelsModifier implements GeneralInte
     /** 松开右键后按灾变炎葬的原始逻辑生成烈焰轰击。 */
     @Override
     public void onStoppedUsing(IToolStackView tool, ModifierEntry modifier, LivingEntity entity, int timeLeft) {
-        if (!(entity instanceof Player player) || entity.level().isClientSide
+        if (!(entity instanceof Player player) || entity.getLevel().isClientSide
                 || getUseDuration(tool, modifier) - timeLeft < CHARGE_TICKS) {
             return;
         }
 
-        Level level = entity.level();
+        Level level = entity.getLevel();
         double headY = player.getY() + 1.0D;
         int standingOnY = Mth.floor(player.getY()) - 2;
         float yawRadians = (float) Math.toRadians(90.0F + player.getYRot());
@@ -94,7 +94,7 @@ public class IncineratorModifier extends NoLevelsModifier implements GeneralInte
         }
 
         if (hasSucceeded) {
-            player.getCooldowns().addCooldown(player.getUseItem().getItem(), CMCommonConfig.Incinerator.cooldown);
+            player.getCooldowns().addCooldown(player.getUseItem().getItem(), CMConfig.TheIncineratorCooldown);
             ScreenShake_Entity.ScreenShake(level, player.position(), 30.0F, 0.15F, 0, 30);
             player.playSound(ModSounds.SWORD_STOMP.get(), 1.0F, 1.0F);
         }
@@ -104,7 +104,7 @@ public class IncineratorModifier extends NoLevelsModifier implements GeneralInte
     private static boolean spawnFlameStrike(double x, double z, double minY, double maxY, float rotation,
                                             int duration, int wait, int delay, Level level, float radius,
                                             @Nullable LivingEntity owner) {
-        BlockPos blockPos = BlockPos.containing(x, maxY, z);
+        BlockPos blockPos = new BlockPos(Mth.floor(x), Mth.floor(maxY), Mth.floor(z));
         boolean foundSurface = false;
         double collisionHeight = 0.0D;
         do {

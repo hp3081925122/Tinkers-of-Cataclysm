@@ -45,7 +45,7 @@ public final class WitheriteArmorEvents {
     /** 玩家实际受到生物伤害或实际伤害生物时，为对应目标记录凋零合金标记。 */
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent event) {
-        if (event.getEntity().level().isClientSide || event.getAmount() <= 0.0F) {
+        if (event.getEntity().getLevel().isClientSide || event.getAmount() <= 0.0F) {
             return;
         }
 
@@ -105,7 +105,7 @@ public final class WitheriteArmorEvents {
 
     /** 将玩家 UUID 写入目标实体的标记列表，支持多个玩家同时标记同一实体。 */
     private static void markTarget(LivingEntity target, ServerPlayer owner) {
-        if (target == owner || target.level().isClientSide) {
+        if (target == owner || target.getLevel().isClientSide) {
             return;
         }
 
@@ -116,7 +116,7 @@ public final class WitheriteArmorEvents {
 
     /** 找出范围内仍被当前玩家标记且不是友军的生物，并按比例发射武器。 */
     private static void fireAtMarkedEnemies(ServerPlayer player, int armorLevel) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.getLevel();
         String ownerKey = player.getUUID().toString();
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(SEARCH_RANGE), target -> target != player
@@ -149,15 +149,15 @@ public final class WitheriteArmorEvents {
     /** 生成追踪目标的先驱者导弹。 */
     private static void spawnMissile(ServerLevel level, ServerPlayer player, LivingEntity target,
                                      Vec3 direction, float damage) {
-        Wither_Homing_Missile_Entity missile = new Wither_Homing_Missile_Entity(
-                player, direction, level, damage, target);
+        Wither_Homing_Missile_Entity missile = new Wither_Homing_Missile_Entity(level, player, target);
         missile.setPosRaw(player.getX(), player.getEyeY(), player.getZ());
         level.addFreshEntity(missile);
     }
 
     /** 生成沿目标方向飞行的先驱者激光。 */
     private static void spawnLaser(ServerLevel level, ServerPlayer player, Vec3 direction, float damage) {
-        Laser_Beam_Entity laser = new Laser_Beam_Entity(player, direction, level, damage);
+        Laser_Beam_Entity laser = new Laser_Beam_Entity(level, player);
+        laser.setDamage(damage);
         laser.setYRot((float) (Mth.atan2(direction.z, direction.x) * Mth.RAD_TO_DEG) - 90.0F);
         laser.setXRot((float) (-Mth.atan2(direction.y,
                 Math.sqrt(direction.x * direction.x + direction.z * direction.z)) * Mth.RAD_TO_DEG));

@@ -3,7 +3,6 @@ package org.hp.tinkers_of_cataclysm.modifier;
 import com.github.L_Ender.cataclysm.init.ModTag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -50,9 +49,7 @@ public class StructureEyeModifier extends NoLevelsModifier implements GeneralInt
             "cataclysm:desert_eye", new Target(ModTag.EYE_OF_DESERT_LOCATED,
                     "modifier.tinkers_of_cataclysm.structure_eye.target.desert_eye"),
             "cataclysm:cursed_eye", new Target(ModTag.EYE_OF_CURSE_LOCATED,
-                    "modifier.tinkers_of_cataclysm.structure_eye.target.cursed_eye"),
-            "cataclysm:storm_eye", new Target(ModTag.EYE_OF_STORM_LOCATED,
-                    "modifier.tinkers_of_cataclysm.structure_eye.target.storm_eye")
+                    "modifier.tinkers_of_cataclysm.structure_eye.target.cursed_eye")
     );
 
     /** 保存灾变结构标签和其本地化显示键。 */
@@ -91,7 +88,7 @@ public class StructureEyeModifier extends NoLevelsModifier implements GeneralInt
             return InteractionResult.CONSUME;
         }
 
-        ServerLevel serverLevel = serverPlayer.serverLevel();
+        ServerLevel serverLevel = serverPlayer.getLevel();
         BlockPos located = serverLevel.findNearestMapStructure(
                 target.structureTag(), serverPlayer.blockPosition(), SEARCH_RADIUS, false);
         if (located == null) {
@@ -174,8 +171,8 @@ public class StructureEyeModifier extends NoLevelsModifier implements GeneralInt
 
     /** 在普通物品 Tooltip 的词条名称后显示当前绑定的定位之眼。 */
     @Override
-    public Component getDisplayName(IToolStackView tool, ModifierEntry modifier, RegistryAccess registryAccess) {
-        Component displayName = super.getDisplayName(tool, modifier, registryAccess);
+    public Component getDisplayName(IToolStackView tool, ModifierEntry modifier) {
+        Component displayName = super.getDisplayName(tool, modifier);
         Target target = getTarget(tool, modifier);
         if (target == null) {
             return displayName;

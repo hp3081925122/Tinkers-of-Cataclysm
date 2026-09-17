@@ -1,9 +1,9 @@
 package org.hp.tinkers_of_cataclysm.modifier;
 
-import com.github.L_Ender.cataclysm.config.CMCommonConfig;
+import com.github.L_Ender.cataclysm.config.CMConfig;
 import com.github.L_Ender.cataclysm.entity.effect.ScreenShake_Entity;
 import com.github.L_Ender.cataclysm.entity.projectile.Void_Rune_Entity;
-import com.github.L_Ender.cataclysm.init.ModSounds;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -70,24 +70,24 @@ public class VoidRuneModifier extends NoLevelsModifier
                 || !tool.hasTag(TinkerTags.Items.INTERACTABLE_RIGHT)) {
             return InteractionResult.PASS;
         }
-        if (player.level().isClientSide) {
+        if (player.getLevel().isClientSide) {
             return InteractionResult.CONSUME;
         }
         if (player.getCooldowns().isOnCooldown(tool.getItem())) {
             return InteractionResult.CONSUME;
         }
 
-        ServerLevel level = (ServerLevel) player.level();
+        ServerLevel level = (ServerLevel) player.getLevel();
         Vec3 lookAngle = player.getLookAngle();
         double topY = player.getY() + 1.0D;
         int minY = Mth.floor(player.getY()) - RUNE_SEARCH_DEPTH;
 
         // 播放灾变虚空锻锤原生的爆裂音效和屏幕震动。
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                ModSounds.EXPLOSION.get(), player.getSoundSource(), 1.5F,
+                SoundEvents.GENERIC_EXPLODE, player.getSoundSource(), 1.5F,
                 0.8F + player.getRandom().nextFloat() * 0.4F);
         ScreenShake_Entity.ScreenShake(level, player.position(), 30.0F, 0.1F, 0, 30);
-        player.getCooldowns().addCooldown(tool.getItem(), CMCommonConfig.VoidForge.cooldown);
+        player.getCooldowns().addCooldown(tool.getItem(), CMConfig.VoidForgeCooldown);
 
         // 按灾变虚空锻锤的七个方向和五段距离生成延迟递增的符文。
         for (int directionIndex = 0; directionIndex < FAN_DIRECTION_COUNT; directionIndex++) {
@@ -126,7 +126,7 @@ public class VoidRuneModifier extends NoLevelsModifier
     /** 在目标位置向下寻找支撑面并生成灾变原生虚空符文实体。 */
     private static boolean spawnRune(ServerLevel level, double x, double topY, double z,
                                      int minY, float rotation, int warmup, LivingEntity caster) {
-        BlockPos blockPos = BlockPos.containing(x, topY, z);
+        BlockPos blockPos = new BlockPos(Mth.floor(x), Mth.floor(topY), Mth.floor(z));
         double collisionHeight = 0.0D;
 
         // 复刻灾变虚空锻锤的落点搜索，保证符文贴在可站立的表面上。
@@ -150,7 +150,7 @@ public class VoidRuneModifier extends NoLevelsModifier
                     z,
                     rotation,
                     warmup,
-                    (float) CMCommonConfig.VoidForge.runeDamage,
+                    (float) CMConfig.Voidrunedamage,
                     caster);
             return level.addFreshEntity(rune);
         }

@@ -30,7 +30,7 @@ public final class CursiumBowEvents {
     /** 创建一发幽灵箭矢并加入服务端延迟队列。 */
     public static void queueGhostArrow(IToolStackView tool, LivingEntity shooter, Projectile projectile,
                                        AbstractArrow arrow, int delayTicks) {
-        if (!(projectile.level() instanceof ServerLevel serverLevel)) {
+        if (!(projectile.getLevel() instanceof ServerLevel serverLevel)) {
             return;
         }
 
@@ -41,10 +41,8 @@ public final class CursiumBowEvents {
         ghostArrow.setDeltaMovement(projectile.getDeltaMovement());
         ghostArrow.setBaseDamage(arrow.getBaseDamage());
 
-        EntityModifierCapability.EntityModifiers modifiers = EntityModifierCapability.getCapability(ghostArrow);
-        if (modifiers != null) {
-            modifiers.addModifiers(tool.getModifiers());
-        }
+        ghostArrow.getCapability(EntityModifierCapability.CAPABILITY).ifPresent(modifiers ->
+                modifiers.setModifiers(tool.getModifiers()));
         PENDING_GHOST_ARROWS.add(new PendingGhostArrow(serverLevel, ghostArrow, Math.max(1, delayTicks)));
     }
 

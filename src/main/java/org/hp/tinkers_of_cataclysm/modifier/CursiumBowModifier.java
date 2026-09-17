@@ -11,7 +11,7 @@ import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
+import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
 
 /** 为匠魂弓生成灾变幽灵箭矢的咒魂弓词条。 */
 public class CursiumBowModifier extends Modifier implements ProjectileLaunchModifierHook {
@@ -27,9 +27,9 @@ public class CursiumBowModifier extends Modifier implements ProjectileLaunchModi
     /** 每发匠魂弓箭按词条等级排队生成同数量的幽灵箭矢。 */
     @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
-                                   Projectile projectile, AbstractArrow arrow, ModDataNBT persistentData,
+                                   Projectile projectile, AbstractArrow arrow, NamespacedNBT persistentData,
                                    boolean primary) {
-        if (projectile.level().isClientSide
+        if (projectile.getLevel().isClientSide
                 || arrow == null
                 || !tool.hasTag(TinkerTags.Items.BOWS)) {
             return;

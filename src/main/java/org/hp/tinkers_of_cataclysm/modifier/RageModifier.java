@@ -48,7 +48,7 @@ public class RageModifier extends Modifier implements MeleeDamageModifierHook, M
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context,
                               float damage) {
-        if (!context.getAttacker().level().isClientSide) {
+        if (!context.getAttacker().getLevel().isClientSide) {
             ModDataNBT data = tool.getPersistentData();
             data.putInt(RAGE_STACKS, Math.min(MAX_RAGE_STACKS, getRageStacks(tool) + 1));
         }

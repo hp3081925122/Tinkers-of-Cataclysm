@@ -159,15 +159,9 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     // 添加 Cataclysm、Tinkers' Construct 及其必需前置，供编译和开发运行环境使用。
-    implementation fg.deobf("curse.maven:lendercataclysm-551586:8246047")
-    implementation fg.deobf("curse.maven:tinkers-construct-74072:7449219")
-    implementation fg.deobf("curse.maven:mantle-74924:7563777")
-    implementation fg.deobf("curse.maven:curios-309927:6418456")
-    implementation fg.deobf("curse.maven:lionfish-api-1001614:8095554")
-
-    // JEI 作为可选开发依赖，供编译时引用并在 runClient 中加载。
-    compileOnly fg.deobf("curse.maven:jei-238222:8778011")
-    runtimeOnly fg.deobf("curse.maven:jei-238222:8778011")
+    implementation fg.deobf("curse.maven:lendercataclysm-551586:6470672")
+    implementation fg.deobf("curse.maven:tinkers-construct-74072:6044827")
+    implementation fg.deobf("curse.maven:mantle-74924:6044700")
 
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

@@ -5,7 +5,7 @@
   },
   "result": {
     "amount": 90,
-    "tag": "tinkers_of_cataclysm:molten_witherite"
+    "fluid": "tinkers_of_cataclysm:molten_witherite"
   },
   "temperature": 1250,
   "time": 74

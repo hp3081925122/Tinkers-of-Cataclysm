@@ -32,7 +32,7 @@ public final class MonstrousHelmEvents {
     /** 在玩家 tick 结束时复刻恶兽头盔的低生命值范围反击效果。 */
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) {
+        if (event.phase != TickEvent.Phase.END || event.player.getLevel().isClientSide) {
             return;
         }
 
@@ -46,14 +46,14 @@ public final class MonstrousHelmEvents {
         }
 
         // 使用灾变原版头盔相同的范围，排除玩家自身后处理附近实体。
-        for (Entity target : player.level().getEntities(player,
+        for (Entity target : player.getLevel().getEntities(player,
                 player.getBoundingBox().inflate(TRIGGER_RANGE))) {
             if (!(target instanceof LivingEntity livingTarget)) {
                 continue;
             }
 
             // 使用灾变原版头盔相同的玩家攻击力一半伤害。
-            livingTarget.hurt(player.level().damageSources().mobAttack(player),
+            livingTarget.hurt(net.minecraft.world.damagesource.DamageSource.mobAttack(player),
                     (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5D));
 
             // 使用灾变原版头盔相同的水平 1.5 倍归一化击退和固定垂直击退。

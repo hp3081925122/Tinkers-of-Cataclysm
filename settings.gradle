@@ -13,3 +13,10 @@ plugins {
 }
 
 rootProject.name = 'tinkers-of-cataclysm'
+
+// 关联本地 HPTlib Composite Build，开发时无需上传 CurseForge 或依赖本地 Maven。
+includeBuild('../../HPTlib/HPTlib-1201-forge') {
+    dependencySubstitution {
+        substitute module('org.hp.hptlib:hptlib') using project(':')
+    }
+}

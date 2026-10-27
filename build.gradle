@@ -164,6 +164,8 @@ dependencies {
     implementation fg.deobf("curse.maven:mantle-74924:7563777")
     implementation fg.deobf("curse.maven:curios-309927:6418456")
     implementation fg.deobf("curse.maven:lionfish-api-1001614:8095554")
+    // 直接关联本地 HPTlib，供后续共用的匠魂和 JEI 代码使用。
+    implementation "org.hp.hptlib:hptlib:${hptlib_version}"
 
     // JEI 作为可选开发依赖，供编译时引用并在 runClient 中加载。
     compileOnly fg.deobf("curse.maven:jei-238222:8778011")
@@ -196,6 +198,7 @@ tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
                              forge_version       : forge_version, forge_version_range: forge_version_range,
                              loader_version_range: loader_version_range,
+                             hptlib_version_range: hptlib_version_range,
                              mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
                              mod_authors         : mod_authors, mod_description: mod_description,]
 

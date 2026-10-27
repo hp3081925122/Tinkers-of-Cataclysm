@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "cataclysm:mech_eye",
+    "cataclysm:flame_eye",
+    "cataclysm:void_eye",
+    "cataclysm:monstrous_eye",
+    "cataclysm:abyss_eye",
+    "cataclysm:desert_eye",
+    "cataclysm:cursed_eye",
+    "cataclysm:storm_eye"
+  ]
+}

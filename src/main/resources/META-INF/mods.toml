@@ -57,3 +57,10 @@ mandatory = true
 versionRange = "[0,)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "hptlib"
+mandatory = true
+versionRange = "${hptlib_version_range}"
+ordering = "AFTER"
+side = "BOTH"

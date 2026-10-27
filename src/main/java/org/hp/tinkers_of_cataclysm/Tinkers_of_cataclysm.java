@@ -3,6 +3,9 @@ package org.hp.tinkers_of_cataclysm;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraft.resources.ResourceLocation;
+import com.github.L_Ender.cataclysm.init.ModTag;
+import org.hp.hptlib.structure.StructureEyeRegistry;
 import org.hp.tinkers_of_cataclysm.modifier.CursiumBowModifier;
 import org.hp.tinkers_of_cataclysm.modifier.CursiumArmorModifier;
 import org.hp.tinkers_of_cataclysm.modifier.AbyssBlastModifier;
@@ -18,7 +21,6 @@ import org.hp.tinkers_of_cataclysm.modifier.LacrimaModifier;
 import org.hp.tinkers_of_cataclysm.modifier.MonstrousHelmModifier;
 import org.hp.tinkers_of_cataclysm.modifier.RemnantSkullModifier;
 import org.hp.tinkers_of_cataclysm.modifier.RageModifier;
-import org.hp.tinkers_of_cataclysm.modifier.StructureEyeModifier;
 import org.hp.tinkers_of_cataclysm.modifier.StormEssenceModifier;
 import org.hp.tinkers_of_cataclysm.modifier.VoidRuneModifier;
 import org.hp.tinkers_of_cataclysm.modifier.WitheriteArmorModifier;
@@ -56,8 +58,6 @@ public class Tinkers_of_cataclysm {
     public static final ModifierId RAGE_MODIFIER = new ModifierId(MODID, "rage");
     /** 泪宝石近战升级的雷霆词条。 */
     public static final ModifierId LACRIMA_MODIFIER = new ModifierId(MODID, "lacrima");
-    /** 手杖使用灾变定位之眼的结构跃迁能力。 */
-    public static final ModifierId STRUCTURE_EYE_MODIFIER = new ModifierId(MODID, "structure_eye");
     /** 风暴精华投掷命中的雷暴强化。 */
     public static final ModifierId STORM_ESSENCE_MODIFIER = new ModifierId(MODID, "storm_essence");
     /** 恶兽犄角头盔部件的低生命值反击词条。 */
@@ -91,6 +91,23 @@ public class Tinkers_of_cataclysm {
         // 注册灾变金属的独立熔融流体，供匠魂熔炼炉和浇注配方使用。
         MoltenFluids.register(modEventBus);
         modEventBus.addListener(this::registerModifiers);
+        // 将灾变的定位眼睛和结构标签加入 HPTlib 的通用注册表。
+        StructureEyeRegistry.register(new ResourceLocation("cataclysm", "mech_eye"), ModTag.EYE_OF_MECH_LOCATED,
+                "structure_eye.tinkers_of_cataclysm.target.mech_eye");
+        StructureEyeRegistry.register(new ResourceLocation("cataclysm", "flame_eye"), ModTag.EYE_OF_FLAME_LOCATED,
+                "structure_eye.tinkers_of_cataclysm.target.flame_eye");
+        StructureEyeRegistry.register(new ResourceLocation("cataclysm", "void_eye"), ModTag.EYE_OF_RUINED_LOCATED,
+                "structure_eye.tinkers_of_cataclysm.target.void_eye");
+        StructureEyeRegistry.register(new ResourceLocation("cataclysm", "monstrous_eye"), ModTag.EYE_OF_MONSTROUS_LOCATED,
+                "structure_eye.tinkers_of_cataclysm.target.monstrous_eye");
+        StructureEyeRegistry.register(new ResourceLocation("cataclysm", "abyss_eye"), ModTag.EYE_OF_ABYSS_LOCATED,
+                "structure_eye.tinkers_of_cataclysm.target.abyss_eye");
+        StructureEyeRegistry.register(new ResourceLocation("cataclysm", "desert_eye"), ModTag.EYE_OF_DESERT_LOCATED,
+                "structure_eye.tinkers_of_cataclysm.target.desert_eye");
+        StructureEyeRegistry.register(new ResourceLocation("cataclysm", "cursed_eye"), ModTag.EYE_OF_CURSE_LOCATED,
+                "structure_eye.tinkers_of_cataclysm.target.cursed_eye");
+        StructureEyeRegistry.register(new ResourceLocation("cataclysm", "storm_eye"), ModTag.EYE_OF_STORM_LOCATED,
+                "structure_eye.tinkers_of_cataclysm.target.storm_eye");
         CursiumNetwork.register();
     }
 
@@ -107,7 +124,6 @@ public class Tinkers_of_cataclysm {
         event.registerStatic(CURSIUM_BOW_MODIFIER, new CursiumBowModifier());
         event.registerStatic(RAGE_MODIFIER, new RageModifier());
         event.registerStatic(LACRIMA_MODIFIER, new LacrimaModifier());
-        event.registerStatic(STRUCTURE_EYE_MODIFIER, new StructureEyeModifier());
         event.registerStatic(STORM_ESSENCE_MODIFIER, new StormEssenceModifier());
         event.registerStatic(MONSTROUS_HELM_MODIFIER, new MonstrousHelmModifier());
         event.registerStatic(VOID_SCATTER_ARROW_MODIFIER, new VoidJawModifier());

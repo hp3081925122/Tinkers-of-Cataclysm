@@ -18,6 +18,7 @@ public final class LaserGatlingClientEvents {
         event.enqueueWork(() -> {
             LaserGatlingRuntimeTextures.initialize();
             TidalClawsRuntimeTextures.initialize();
+            TheIncineratorRuntimeTextures.initialize();
         });
     }
 
@@ -25,5 +26,6 @@ public final class LaserGatlingClientEvents {
     public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) LaserGatlingRuntimeTextures::reload);
         event.registerReloadListener((ResourceManagerReloadListener) TidalClawsRuntimeTextures::reload);
+        event.registerReloadListener((ResourceManagerReloadListener) TheIncineratorRuntimeTextures::reload);
     }
 }

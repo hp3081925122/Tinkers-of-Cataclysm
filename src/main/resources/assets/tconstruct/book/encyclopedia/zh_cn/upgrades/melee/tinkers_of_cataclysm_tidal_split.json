@@ -1,0 +1,19 @@
+{
+  "modifier_id": "tinkers_of_cataclysm:tidal_split",
+  "text": [
+    {
+      "text": "使潮汐利爪每次攻击时，每级额外召唤一条潮汐触手。"
+    },
+    {
+      "text": "面对多个敌人时额外触手优先分头锁定附近不同目标；面对单一目标时依次错开伸出以打出多段伤害。",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "仅限潮汐利爪",
+    "最高2级",
+    "第1级需要1个升级槽",
+    "第2级需要1个能力槽"
+  ]
+}

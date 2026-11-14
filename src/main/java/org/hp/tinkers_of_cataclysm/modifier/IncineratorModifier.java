@@ -17,6 +17,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.hp.tinkers_of_cataclysm.item.TheIncineratorItem;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -39,10 +40,13 @@ public class IncineratorModifier extends NoLevelsModifier implements GeneralInte
         hookBuilder.addHook(this, ModifierHooks.GENERAL_INTERACT);
     }
 
-    /** 开始右键蓄力，并阻止匠魂工具继续执行普通右键交互。 */
+    /** 开始右键蓄力，并阻止匠魂工具继续执行普通右键交互；炎葬本体上作为灵魂蓝火共鸣被动词条，不抢占潜行右键。 */
     @Override
     public InteractionResult onToolUse(IToolStackView tool, ModifierEntry modifier, Player player,
                                       InteractionHand hand, InteractionSource source) {
+        if (tool.getItem() instanceof TheIncineratorItem) {
+            return InteractionResult.PASS;
+        }
         if (source == InteractionSource.RIGHT_CLICK && !tool.isBroken()) {
             GeneralInteractionModifierHook.startUsing(tool, modifier.getId(), player, hand);
             return InteractionResult.CONSUME;

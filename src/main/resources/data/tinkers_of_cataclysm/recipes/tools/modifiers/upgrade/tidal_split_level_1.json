@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "cataclysm:abyssal_sacrifice"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    }
+  ],
+  "level": 1,
+  "result": "tinkers_of_cataclysm:tidal_split",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "item": "tinkers_of_cataclysm:tidal_claws"
+  }
+}

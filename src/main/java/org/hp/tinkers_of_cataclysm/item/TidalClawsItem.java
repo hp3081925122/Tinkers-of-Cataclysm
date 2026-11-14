@@ -29,6 +29,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.ToolActions;
+import org.hp.tinkers_of_cataclysm.Tinkers_of_cataclysm;
 import org.hp.tinkers_of_cataclysm.client.TidalClawsClientExtension;
 import org.hp.tinkers_of_cataclysm.entity.TentacleDamageAccess;
 import org.jetbrains.annotations.Nullable;
@@ -44,7 +45,11 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class TidalClawsItem extends ModifiableItem implements ILeftClick {
@@ -52,6 +57,7 @@ public class TidalClawsItem extends ModifiableItem implements ILeftClick {
     public static final double HOOK_MAX_RANGE = 30.0D;
     public static final double HOOK_MAX_SPEED = 12.0D;
     public static final double TENTACLE_RANGE = 16.0D;
+    public static final int SPLIT_STAGGER_TICKS = 3;
 
     private static final DecimalFormat STAT_FORMAT = new DecimalFormat("0.##");
 
@@ -264,23 +270,70 @@ public class TidalClawsItem extends ModifiableItem implements ILeftClick {
         if (level.isClientSide || target == null) {
             return false;
         }
+        float damage = computeTentacleDamage(tool, attacker);
+        if (!spawnSingleTentacle(level, attacker, target, damage, 0, false)) {
+            return false;
+        }
+
+        int splitLevel = Math.max(0, tool.getModifierLevel(Tinkers_of_cataclysm.TIDAL_SPLIT_MODIFIER));
+        if (splitLevel > 0) {
+            List<Entity> extraTargets = findSecondaryTentacleTargets(level, attacker, target);
+            List<Entity> fallbackPool = new ArrayList<>(1 + extraTargets.size());
+            fallbackPool.add(target);
+            fallbackPool.addAll(extraTargets);
+
+            Map<Integer, Integer> assignedCounts = new HashMap<>();
+            assignedCounts.put(target.getId(), 1);
+
+            for (int i = 0; i < splitLevel; i++) {
+                Entity chosenTarget = i < extraTargets.size()
+                        ? extraTargets.get(i)
+                        : fallbackPool.get((i - extraTargets.size()) % fallbackPool.size());
+                int prevAssigned = assignedCounts.getOrDefault(chosenTarget.getId(), 0);
+                int delayTicks = prevAssigned * SPLIT_STAGGER_TICKS;
+                assignedCounts.put(chosenTarget.getId(), prevAssigned + 1);
+                spawnSingleTentacle(level, attacker, chosenTarget, damage, delayTicks, true);
+            }
+        }
+        return true;
+    }
+
+    private static boolean spawnSingleTentacle(Level level, LivingEntity attacker, Entity target,
+                                               float damage, int delayTicks, boolean bypassInitialInvuln) {
         Tidal_Tentacle_Entity tentacle = ModEntities.TIDAL_TENTACLE.get().create(level);
         if (tentacle == null) {
             return false;
         }
-        float damage = computeTentacleDamage(tool, attacker);
         if (tentacle instanceof TentacleDamageAccess access) {
             access.toc$setTentacleDamage(damage);
+            access.toc$setLaunchDelayTicks(delayTicks);
+            access.toc$setBypassInitialInvuln(bypassInitialInvuln);
         }
         tentacle.copyPosition(attacker);
-        level.addFreshEntity(tentacle);
         tentacle.setCreatorEntityUUID(attacker.getUUID());
-        tentacle.setFromEntityID(attacker.getId());
         tentacle.setToEntityID(target.getId());
-        tentacle.copyPosition(attacker);
         tentacle.setProgress(0.0F);
-        TidalTentacleUtil.setLastTentacle(attacker, tentacle);
+        if (delayTicks <= 0) {
+            tentacle.setFromEntityID(attacker.getId());
+        }
+        level.addFreshEntity(tentacle);
+        if (delayTicks <= 0) {
+            TidalTentacleUtil.setLastTentacle(attacker, tentacle);
+        }
         return true;
+    }
+
+    private static List<Entity> findSecondaryTentacleTargets(Level level, LivingEntity attacker, Entity primaryTarget) {
+        List<Entity> candidates = new ArrayList<>();
+        for (LivingEntity candidate : level.getEntitiesOfClass(
+                LivingEntity.class, attacker.getBoundingBox().inflate(TENTACLE_RANGE))) {
+            if (candidate.getId() == primaryTarget.getId() || !isValidTentacleTarget(attacker, candidate)) {
+                continue;
+            }
+            candidates.add(candidate);
+        }
+        candidates.sort(Comparator.comparingDouble(attacker::distanceToSqr));
+        return candidates;
     }
 
     @Nullable

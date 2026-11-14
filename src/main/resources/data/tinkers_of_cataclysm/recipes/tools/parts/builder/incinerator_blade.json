@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 8,
+  "pattern": "tinkers_of_cataclysm:incinerator_blade",
+  "pattern_item": [
+    {
+      "tag": "tconstruct:patterns/default"
+    },
+    {
+      "item": "tinkers_of_cataclysm:incinerator_blade_cast"
+    }
+  ],
+  "result": {
+    "item": "tinkers_of_cataclysm:incinerator_blade"
+  }
+}

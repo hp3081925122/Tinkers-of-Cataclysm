@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "item_cost": 8,
+  "cast": {
+    "tag": "tinkers_of_cataclysm:casts/multi_use/incinerator_blade"
+  },
+  "result": "tinkers_of_cataclysm:incinerator_blade"
+}

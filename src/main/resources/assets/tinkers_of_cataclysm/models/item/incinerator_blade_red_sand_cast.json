@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tinkers_of_cataclysm:item/red_sand_cast/incinerator_blade"
+  }
+}

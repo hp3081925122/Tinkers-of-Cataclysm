@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    {
+      "item": "cataclysm:abyssal_egg"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    }
+  ],
+  "level": 2,
+  "result": "tinkers_of_cataclysm:tidal_split",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "tinkers_of_cataclysm:tidal_claws"
+  }
+}

@@ -22,6 +22,7 @@ import org.hp.tinkers_of_cataclysm.modifier.MonstrousHelmModifier;
 import org.hp.tinkers_of_cataclysm.modifier.RemnantSkullModifier;
 import org.hp.tinkers_of_cataclysm.modifier.RageModifier;
 import org.hp.tinkers_of_cataclysm.modifier.StormEssenceModifier;
+import org.hp.tinkers_of_cataclysm.modifier.TidalSplitModifier;
 import org.hp.tinkers_of_cataclysm.modifier.VoidRuneModifier;
 import org.hp.tinkers_of_cataclysm.modifier.WitheriteArmorModifier;
 import org.hp.tinkers_of_cataclysm.modifier.WrathOfDesertModifier;
@@ -84,6 +85,7 @@ public class Tinkers_of_cataclysm {
     public static final ModifierId ANCIENT_METAL_ARMOR_MODIFIER = new ModifierId(MODID, "ancient_metal_armor");
     /** 黑钢部件触发殆灭战锤终结效果的词条。 */
     public static final ModifierId BLACK_STEEL_MODIFIER = new ModifierId(MODID, "black_steel");
+    public static final ModifierId TIDAL_SPLIT_MODIFIER = new ModifierId(MODID, "tidal_split");
 
     /** 注册本附属模组需要的静态匠魂词条。 */
     public Tinkers_of_cataclysm() {
@@ -92,6 +94,7 @@ public class Tinkers_of_cataclysm {
         MoltenFluids.register(modEventBus);
         GatlingItems.register(modEventBus);
         TidalClawsItems.register(modEventBus);
+        IncineratorItems.register(modEventBus);
         modEventBus.addListener(this::registerModifiers);
         // 将灾变的定位眼睛和结构标签加入 HPTlib 的通用注册表。
         StructureEyeRegistry.register(new ResourceLocation("cataclysm", "mech_eye"), ModTag.EYE_OF_MECH_LOCATED,
@@ -139,5 +142,6 @@ public class Tinkers_of_cataclysm {
         event.registerStatic(WRATH_OF_DESERT_MODIFIER, new WrathOfDesertModifier());
         event.registerStatic(ANCIENT_METAL_ARMOR_MODIFIER, new AncientMetalArmorModifier());
         event.registerStatic(BLACK_STEEL_MODIFIER, new BlackSteelModifier());
+        event.registerStatic(TIDAL_SPLIT_MODIFIER, new TidalSplitModifier());
     }
 }

@@ -90,6 +90,8 @@ public class Tinkers_of_cataclysm {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         // 注册灾变金属的独立熔融流体，供匠魂熔炼炉和浇注配方使用。
         MoltenFluids.register(modEventBus);
+        GatlingItems.register(modEventBus);
+        TidalClawsItems.register(modEventBus);
         modEventBus.addListener(this::registerModifiers);
         // 将灾变的定位眼睛和结构标签加入 HPTlib 的通用注册表。
         StructureEyeRegistry.register(new ResourceLocation("cataclysm", "mech_eye"), ModTag.EYE_OF_MECH_LOCATED,

@@ -2,6 +2,7 @@ package org.hp.tinkers_of_cataclysm.modifier;
 
 import com.github.L_Ender.cataclysm.config.CMCommonConfig;
 import com.github.L_Ender.cataclysm.entity.projectile.Cursed_Sandstorm_Entity;
+import com.github.L_Ender.cataclysm.entity.projectile.Laser_Beam_Entity;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -34,6 +35,8 @@ public class WrathOfDesertModifier extends Modifier implements ProjectileLaunchM
     private static final double TARGET_RANGE = 40.0D;
     /** 灾变沙暴之怒原生的诅咒沙暴弹预备时间。 */
     private static final int SETUP_TICKS = 15;
+    private static final String LAST_LASER_TRIGGER_KEY = "tinkers_of_cataclysm_desert_last_laser_trigger";
+    private static final long LASER_COOLDOWN_TICKS = 12L;
 
     /** 将词条加入匠魂弓的投射物发射钩子。 */
     @Override
@@ -46,8 +49,17 @@ public class WrathOfDesertModifier extends Modifier implements ProjectileLaunchM
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
                                    Projectile projectile, AbstractArrow arrow, ModDataNBT persistentData,
                                    boolean primary) {
-        if (projectile.level().isClientSide || arrow == null || !primary
-                || !tool.hasTag(TinkerTags.Items.BOWS)) {
+        if (projectile.level().isClientSide || !primary) {
+            return;
+        }
+        if (projectile instanceof Laser_Beam_Entity) {
+            long gameTime = shooter.level().getGameTime();
+            long lastLaser = shooter.getPersistentData().getLong(LAST_LASER_TRIGGER_KEY);
+            if (gameTime >= lastLaser && gameTime - lastLaser < LASER_COOLDOWN_TICKS) {
+                return;
+            }
+            shooter.getPersistentData().putLong(LAST_LASER_TRIGGER_KEY, gameTime);
+        } else if (arrow == null || !tool.hasTag(TinkerTags.Items.BOWS)) {
             return;
         }
 

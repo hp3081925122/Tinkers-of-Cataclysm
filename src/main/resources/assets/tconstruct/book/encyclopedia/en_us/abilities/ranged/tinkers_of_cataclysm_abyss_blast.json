@@ -2,10 +2,10 @@
   "modifier_id": "tinkers_of_cataclysm:abyss_blast",
   "text": [
     {
-      "text": "When a thrown projectile or arrow hits a block or creature, summon an Abyss Blast."
+      "text": "When a thrown projectile, arrow, or gatling laser hits a block or creature, summon an Abyss Blast."
     },
     {
-      "text": "Thrown projectiles deal damage equal to the holder's attack damage; arrows deal 30% of their original damage.",
+      "text": "Thrown projectiles deal damage equal to the holder's attack damage; arrows and lasers deal 30% of their original damage (1s cooldown for lasers).",
       "paragraph": true
     }
   ],

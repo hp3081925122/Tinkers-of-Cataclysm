@@ -2,6 +2,7 @@ package org.hp.tinkers_of_cataclysm.modifier;
 
 import com.github.L_Ender.cataclysm.client.particle.Options.RingParticleOptions;
 import com.github.L_Ender.cataclysm.entity.effect.ScreenShake_Entity;
+import com.github.L_Ender.cataclysm.entity.projectile.Laser_Beam_Entity;
 import com.github.L_Ender.cataclysm.init.ModParticle;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -43,6 +44,8 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
     private static final double EFFECT_RADIUS = 6.0D;
     /** 防止一次跳劈命中多个目标时重复生成终结效果。 */
     private static final String LAST_MELEE_TRIGGER_KEY = "tinkers_of_cataclysm_black_steel_last_melee_trigger";
+    private static final String LAST_LASER_TRIGGER_KEY = "tinkers_of_cataclysm_black_steel_last_laser_trigger";
+    private static final long LASER_COOLDOWN_TICKS = 10L;
 
     /** 将词条接入匠魂近战命中和投射物命中钩子。 */
     @Override
@@ -84,11 +87,20 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
     /** 校验投射物类型并在命中点生成终结效果。 */
     private static void triggerProjectileEffect(Projectile projectile, Vec3 hitPosition,
                                                 LivingEntity shooter, int weaponLevel) {
-        if (!(projectile instanceof AbstractArrow) && !(projectile instanceof ThrownTool)) {
+        boolean isLaser = projectile instanceof Laser_Beam_Entity;
+        if (!(projectile instanceof AbstractArrow) && !(projectile instanceof ThrownTool) && !isLaser) {
             return;
         }
         if (shooter == null || projectile.level().isClientSide) {
             return;
+        }
+        if (isLaser) {
+            long gameTime = shooter.level().getGameTime();
+            long lastLaser = shooter.getPersistentData().getLong(LAST_LASER_TRIGGER_KEY);
+            if (gameTime >= lastLaser && gameTime - lastLaser < LASER_COOLDOWN_TICKS) {
+                return;
+            }
+            shooter.getPersistentData().putLong(LAST_LASER_TRIGGER_KEY, gameTime);
         }
 
         int finalLevel = weaponLevel + getBlackSteelArmorLevel(shooter);

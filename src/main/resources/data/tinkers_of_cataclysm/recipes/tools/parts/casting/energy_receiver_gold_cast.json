@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "item_cost": 6,
+  "cast": {
+    "tag": "tinkers_of_cataclysm:casts/multi_use/energy_receiver"
+  },
+  "result": "tinkers_of_cataclysm:energy_receiver"
+}

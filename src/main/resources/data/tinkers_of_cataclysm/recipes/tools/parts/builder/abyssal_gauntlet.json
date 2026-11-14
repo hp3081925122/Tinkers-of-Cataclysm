@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 4,
+  "pattern": "tinkers_of_cataclysm:abyssal_gauntlet",
+  "pattern_item": [
+    {
+      "tag": "tconstruct:patterns/default"
+    },
+    {
+      "item": "tinkers_of_cataclysm:abyssal_gauntlet_cast"
+    }
+  ],
+  "result": {
+    "item": "tinkers_of_cataclysm:abyssal_gauntlet"
+  }
+}

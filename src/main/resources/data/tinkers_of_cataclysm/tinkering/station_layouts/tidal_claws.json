@@ -1,0 +1,46 @@
+{
+  "icon": {
+    "item": "tinkers_of_cataclysm:tidal_claws",
+    "nbt": "{Damage:0,tic_broken:0b,tic_display:1b,tic_materials:[\"tconstruct:ui_render#head\",\"tconstruct:ui_render#large\",\"tconstruct:ui_render#handle\",\"tconstruct:ui_render#extra\"]}"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tinkers_of_cataclysm:tidal_claw"
+      },
+      "icon": "tinkers_of_cataclysm:tidal_claw",
+      "translation_key": "item.tinkers_of_cataclysm.tidal_claw",
+      "x": 48,
+      "y": 24
+    },
+    {
+      "filter": {
+        "item": "tinkers_of_cataclysm:abyssal_gauntlet"
+      },
+      "icon": "tinkers_of_cataclysm:abyssal_gauntlet",
+      "translation_key": "item.tinkers_of_cataclysm.abyssal_gauntlet",
+      "x": 26,
+      "y": 34
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tough_handle"
+      },
+      "icon": "tconstruct:tough_handle",
+      "translation_key": "item.tconstruct.tough_handle",
+      "x": 16,
+      "y": 54
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tough_binding"
+      },
+      "icon": "tconstruct:tough_binding",
+      "translation_key": "item.tconstruct.tough_binding",
+      "x": 46,
+      "y": 48
+    }
+  ],
+  "sortIndex": 32,
+  "translation_key": "item.tinkers_of_cataclysm.tidal_claws"
+}

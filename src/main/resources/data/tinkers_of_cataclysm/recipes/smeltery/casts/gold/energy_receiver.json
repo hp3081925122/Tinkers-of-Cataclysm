@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:casting_table",
+  "fluid": {
+    "tag": "forge:molten_gold",
+    "amount": 90
+  },
+  "cast": {
+    "type": "tconstruct:material",
+    "item": "tinkers_of_cataclysm:energy_receiver"
+  },
+  "cast_consumed": true,
+  "switch_slots": true,
+  "cooling_time": 57,
+  "result": "tinkers_of_cataclysm:energy_receiver_cast"
+}

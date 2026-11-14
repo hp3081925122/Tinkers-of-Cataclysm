@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "item_cost": 4,
+  "cast": {
+    "tag": "tinkers_of_cataclysm:casts/multi_use/abyssal_gauntlet"
+  },
+  "result": "tinkers_of_cataclysm:abyssal_gauntlet"
+}

@@ -160,8 +160,8 @@ dependencies {
 
     // 添加 Cataclysm、Tinkers' Construct 及其必需前置，供编译和开发运行环境使用。
     implementation fg.deobf("curse.maven:lendercataclysm-551586:8246047")
-    implementation fg.deobf("curse.maven:tinkers-construct-74072:7449219")
-    implementation fg.deobf("curse.maven:mantle-74924:7563777")
+    implementation fg.deobf("curse.maven:tinkers-construct-74072:8809959")
+    implementation fg.deobf("curse.maven:mantle-74924:8809819")
     implementation fg.deobf("curse.maven:curios-309927:6418456")
     implementation fg.deobf("curse.maven:lionfish-api-1001614:8095554")
     // 直接关联本地 HPTlib，供后续共用的匠魂和 JEI 代码使用。

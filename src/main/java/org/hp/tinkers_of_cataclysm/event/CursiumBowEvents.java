@@ -1,11 +1,13 @@
 package org.hp.tinkers_of_cataclysm.event;
 
+import com.github.L_Ender.cataclysm.entity.projectile.Laser_Beam_Entity;
 import com.github.L_Ender.cataclysm.entity.projectile.Phantom_Arrow_Entity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -30,6 +32,11 @@ public final class CursiumBowEvents {
     /** 创建一发幽灵箭矢并加入服务端延迟队列。 */
     public static void queueGhostArrow(IToolStackView tool, LivingEntity shooter, Projectile projectile,
                                        AbstractArrow arrow, int delayTicks) {
+        queueGhostArrow(tool, shooter, projectile, arrow.getBaseDamage(), delayTicks);
+    }
+
+    public static void queueGhostArrow(IToolStackView tool, LivingEntity shooter, Projectile projectile,
+                                       double baseDamage, int delayTicks) {
         if (!(projectile.level() instanceof ServerLevel serverLevel)) {
             return;
         }
@@ -38,8 +45,14 @@ public final class CursiumBowEvents {
         ghostArrow.setPos(projectile.getX(), projectile.getY(), projectile.getZ());
         ghostArrow.setXRot(projectile.getXRot());
         ghostArrow.setYRot(projectile.getYRot());
-        ghostArrow.setDeltaMovement(projectile.getDeltaMovement());
-        ghostArrow.setBaseDamage(arrow.getBaseDamage());
+        Vec3 movement = projectile.getDeltaMovement();
+        if (projectile instanceof Laser_Beam_Entity) {
+            movement = movement.lengthSqr() > 1.0E-6D
+                    ? movement.normalize().scale(3.0D)
+                    : shooter.getViewVector(1.0F).scale(3.0D);
+        }
+        ghostArrow.setDeltaMovement(movement);
+        ghostArrow.setBaseDamage(baseDamage);
 
         EntityModifierCapability.EntityModifiers modifiers = EntityModifierCapability.getCapability(ghostArrow);
         if (modifiers != null) {

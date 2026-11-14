@@ -1,6 +1,7 @@
 package org.hp.tinkers_of_cataclysm.modifier;
 
 import com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.The_Leviathan.Abyss_Blast_Portal_Entity;
+import com.github.L_Ender.cataclysm.entity.projectile.Laser_Beam_Entity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,6 +23,8 @@ import slimeknights.tconstruct.tools.entity.ThrownTool;
 public class AbyssBlastModifier extends Modifier implements ProjectileHitModifierHook {
     /** 箭矢冲击波使用原箭矢基础伤害的比例。 */
     private static final float ARROW_DAMAGE_MULTIPLIER = 0.3F;
+    private static final String LAST_LASER_TRIGGER_KEY = "tinkers_of_cataclysm_abyss_blast_last_laser_trigger";
+    private static final long LASER_COOLDOWN_TICKS = 20L;
 
     /** 将词条加入匠魂投射物命中钩子。 */
     @Override
@@ -55,6 +58,14 @@ public class AbyssBlastModifier extends Modifier implements ProjectileHitModifie
         float damage;
         if (projectile instanceof AbstractArrow arrow) {
             damage = (float) (arrow.getBaseDamage() * ARROW_DAMAGE_MULTIPLIER);
+        } else if (projectile instanceof Laser_Beam_Entity laser) {
+            long gameTime = level.getGameTime();
+            long lastLaser = shooter.getPersistentData().getLong(LAST_LASER_TRIGGER_KEY);
+            if (gameTime >= lastLaser && gameTime - lastLaser < LASER_COOLDOWN_TICKS) {
+                return;
+            }
+            shooter.getPersistentData().putLong(LAST_LASER_TRIGGER_KEY, gameTime);
+            damage = laser.getDamage() * ARROW_DAMAGE_MULTIPLIER;
         } else if (projectile instanceof ThrownTool) {
             damage = (float) shooter.getAttributeValue(Attributes.ATTACK_DAMAGE);
         } else {

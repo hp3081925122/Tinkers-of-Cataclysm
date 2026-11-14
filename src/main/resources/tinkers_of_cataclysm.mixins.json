@@ -5,8 +5,12 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "tinkers_of_cataclysm.refmap.json",
   "mixins": [
+    "TidalHookEntityMixin",
+    "TidalTentacleEntityMixin"
   ],
   "client": [
+    "client.TidalHookRendererMixin",
+    "client.TidalTentacleRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

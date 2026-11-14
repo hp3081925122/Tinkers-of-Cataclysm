@@ -1,0 +1,58 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:part_stats",
+      "parts": [
+        "tinkers_of_cataclysm:gatling_barrel",
+        "tinkers_of_cataclysm:energy_receiver",
+        "tconstruct:bow_grip",
+        "tconstruct:tough_handle"
+      ],
+      "primary_part": 0
+    },
+    {
+      "type": "tconstruct:default_materials",
+      "materials": [
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "type": "tconstruct:base_stats",
+      "stats": {
+        "tconstruct:projectile_damage": 5.0,
+        "tconstruct:draw_speed": 1.1,
+        "tconstruct:accuracy": 0.85,
+        "tconstruct:attack_damage": 2.0,
+        "tconstruct:attack_speed": 1.0
+      }
+    },
+    {
+      "type": "tconstruct:multiply_stats",
+      "multipliers": {
+        "tconstruct:durability": 2.0
+      }
+    },
+    {
+      "type": "tconstruct:modifier_slots",
+      "slots": {
+        "abilities": 1,
+        "upgrades": 3
+      }
+    }
+  ]
+}

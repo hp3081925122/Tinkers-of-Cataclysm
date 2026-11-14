@@ -1,0 +1,19 @@
+{
+  "tool": "tinkers_of_cataclysm:tidal_claws",
+  "text": [
+    {
+      "text": "Tidal Claws are a broad melee weapon combining mid-range chaining strikes with high mobility."
+    },
+    {
+      "text": "Melee hits or full-strength left-clicks launch chaining Tidal Tentacles whose damage scales with total attack damage. Right-click fires a Tidal Hook to pull yourself forward, while sneak + right-click triggers active modifiers.",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "+3.5 Attack Damage",
+    "1.6 Attack Speed",
+    "250% Durability Multiplier",
+    "50% Mining Speed Multiplier",
+    "Tidal Tentacles & Tidal Hook"
+  ]
+}

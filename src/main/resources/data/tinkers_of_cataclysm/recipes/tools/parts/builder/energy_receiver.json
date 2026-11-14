@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 6,
+  "pattern": "tinkers_of_cataclysm:energy_receiver",
+  "pattern_item": [
+    {
+      "tag": "tconstruct:patterns/default"
+    },
+    {
+      "item": "tinkers_of_cataclysm:energy_receiver_cast"
+    }
+  ],
+  "result": {
+    "item": "tinkers_of_cataclysm:energy_receiver"
+  }
+}

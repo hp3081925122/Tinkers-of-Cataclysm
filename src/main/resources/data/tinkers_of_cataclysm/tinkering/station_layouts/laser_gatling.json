@@ -1,0 +1,46 @@
+{
+  "icon": {
+    "item": "tinkers_of_cataclysm:laser_gatling",
+    "nbt": "{Damage:0,tic_broken:0b,tic_display:1b,tic_materials:[\"tconstruct:ui_render#head\",\"tconstruct:ui_render#large\",\"tconstruct:ui_render#extra\",\"tconstruct:ui_render#handle\"]}"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tinkers_of_cataclysm:gatling_barrel"
+      },
+      "icon": "tinkers_of_cataclysm:gatling_barrel",
+      "translation_key": "item.tinkers_of_cataclysm.gatling_barrel",
+      "x": 48,
+      "y": 24
+    },
+    {
+      "filter": {
+        "item": "tinkers_of_cataclysm:energy_receiver"
+      },
+      "icon": "tinkers_of_cataclysm:energy_receiver",
+      "translation_key": "item.tinkers_of_cataclysm.energy_receiver",
+      "x": 28,
+      "y": 34
+    },
+    {
+      "filter": {
+        "item": "tconstruct:bow_grip"
+      },
+      "icon": "tconstruct:bow_grip",
+      "translation_key": "item.tconstruct.bow_grip",
+      "x": 46,
+      "y": 48
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tough_handle"
+      },
+      "icon": "tconstruct:tough_handle",
+      "translation_key": "item.tconstruct.tough_handle",
+      "x": 18,
+      "y": 54
+    }
+  ],
+  "sortIndex": 31,
+  "translation_key": "item.tinkers_of_cataclysm.laser_gatling"
+}

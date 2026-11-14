@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "item_cost": 4,
+  "cast": {
+    "tag": "tinkers_of_cataclysm:casts/multi_use/tidal_claw"
+  },
+  "result": "tinkers_of_cataclysm:tidal_claw"
+}

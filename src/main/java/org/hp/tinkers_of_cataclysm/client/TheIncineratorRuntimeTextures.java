@@ -26,6 +26,8 @@ public final class TheIncineratorRuntimeTextures {
             ResourceLocation.fromNamespaceAndPath(Tinkers_of_cataclysm.MODID, "dynamic/the_incinerator/tintable");
     private static final ResourceLocation ACCENT_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Tinkers_of_cataclysm.MODID, "dynamic/the_incinerator/accent");
+    private static final ResourceLocation SOUL_ACCENT_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(Tinkers_of_cataclysm.MODID, "dynamic/the_incinerator/soul_accent");
     private static final ResourceLocation GLOW_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Tinkers_of_cataclysm.MODID, "dynamic/the_incinerator/glow");
 
@@ -38,8 +40,11 @@ public final class TheIncineratorRuntimeTextures {
         return ready ? TINTABLE_TEXTURE : SOURCE_TEXTURE;
     }
 
-    public static ResourceLocation getAccentTexture() {
-        return ready ? ACCENT_TEXTURE : SOURCE_TEXTURE;
+    public static ResourceLocation getAccentTexture(boolean soulResonance) {
+        if (!ready) {
+            return SOURCE_TEXTURE;
+        }
+        return soulResonance ? SOUL_ACCENT_TEXTURE : ACCENT_TEXTURE;
     }
 
     public static ResourceLocation getGlowTexture() {
@@ -69,11 +74,13 @@ public final class TheIncineratorRuntimeTextures {
 
             NativeImage tintableLayer = new NativeImage(width, height, false);
             NativeImage accentLayer = new NativeImage(width, height, false);
+            NativeImage soulAccentLayer = new NativeImage(width, height, false);
             NativeImage glowLayer = new NativeImage(width, height, false);
             boolean transferred = false;
             try {
                 tintableLayer.fillRect(0, 0, width, height, 0);
                 accentLayer.fillRect(0, 0, width, height, 0);
+                soulAccentLayer.fillRect(0, 0, width, height, 0);
                 glowLayer.fillRect(0, 0, width, height, 0);
 
                 for (int y = 0; y < height; y++) {
@@ -87,24 +94,23 @@ public final class TheIncineratorRuntimeTextures {
                         int green = (sourcePixel >>> 8) & 0xFF;
                         int blue = (sourcePixel >>> 16) & 0xFF;
 
-                        boolean isPommelCageUv = x >= 45 && x < 65 && y >= 35 && y < 45;
-                        boolean isPommelCoreUv = x >= 44 && x < 64 && y >= 24 && y < 34;
+                        boolean isGripUv = x < 12 && y >= 54 && y < 70;
+                        boolean isPommelBaseUv = x >= 49 && x < 69 && y >= 53 && y < 60;
 
                         if (blue > green) {
-                            if (isPommelCageUv) {
-                                int cageLum = Mth.clamp(Math.round(112.0F + (red / 62.0F) * 96.0F), 112, 208);
-                                int neutral = (alpha << 24) | (cageLum << 16) | (cageLum << 8) | cageLum;
-                                tintableLayer.setPixelRGBA(x, y, neutral);
-                            } else {
-                                accentLayer.setPixelRGBA(x, y, sourcePixel);
-                            }
-                        } else {
-                            float rawLum = 0.299F * red + 0.587F * green + 0.114F * blue;
-                            int lum = Mth.clamp(Math.round(104.0F + ((rawLum - 80.0F) / 150.0F) * 151.0F), 104, 255);
-                            int neutral = (alpha << 24) | (lum << 16) | (lum << 8) | lum;
+                            int metalLum = Mth.clamp(Math.round(76.0F + ((red - 12.0F) / 103.0F) * 164.0F), 76, 240);
+                            int neutral = (alpha << 24) | (metalLum << 16) | (metalLum << 8) | metalLum;
                             tintableLayer.setPixelRGBA(x, y, neutral);
+                        } else if (isGripUv || isPommelBaseUv) {
+                            float rawLum = 0.299F * red + 0.587F * green + 0.114F * blue;
+                            int handleLum = Mth.clamp(Math.round(108.0F + ((rawLum - 80.0F) / 150.0F) * 140.0F), 108, 248);
+                            int neutral = (alpha << 24) | (handleLum << 16) | (handleLum << 8) | handleLum;
+                            tintableLayer.setPixelRGBA(x, y, neutral);
+                        } else {
+                            accentLayer.setPixelRGBA(x, y, sourcePixel);
+                            soulAccentLayer.setPixelRGBA(x, y, toSoulFlamePixel(alpha, green));
 
-                            if (green >= 230 || (isPommelCoreUv && green >= 210)) {
+                            if (green >= 210) {
                                 int glowLum = green >= 230 ? 255 : 210;
                                 int glowNeutral = (alpha << 24) | (glowLum << 16) | (glowLum << 8) | glowLum;
                                 glowLayer.setPixelRGBA(x, y, glowNeutral);
@@ -115,6 +121,7 @@ public final class TheIncineratorRuntimeTextures {
 
                 textureManager.register(TINTABLE_TEXTURE, new DynamicTexture(tintableLayer));
                 textureManager.register(ACCENT_TEXTURE, new DynamicTexture(accentLayer));
+                textureManager.register(SOUL_ACCENT_TEXTURE, new DynamicTexture(soulAccentLayer));
                 textureManager.register(GLOW_TEXTURE, new DynamicTexture(glowLayer));
                 transferred = true;
                 ready = true;
@@ -122,12 +129,30 @@ public final class TheIncineratorRuntimeTextures {
                 if (!transferred) {
                     tintableLayer.close();
                     accentLayer.close();
+                    soulAccentLayer.close();
                     glowLayer.close();
                 }
             }
         } catch (IOException | RuntimeException exception) {
             LOGGER.error("Failed to create runtime incinerator textures", exception);
         }
+    }
+
+    private static int toSoulFlamePixel(int alpha, int green) {
+        if (green >= 230) {
+            return packRgba(alpha, 214, 250, 255);
+        }
+        if (green >= 200) {
+            return packRgba(alpha, 110, 231, 255);
+        }
+        if (green >= 100) {
+            return packRgba(alpha, 34, 184, 230);
+        }
+        return packRgba(alpha, 14, 90, 122);
+    }
+
+    private static int packRgba(int alpha, int red, int green, int blue) {
+        return ((alpha & 0xFF) << 24) | ((blue & 0xFF) << 16) | ((green & 0xFF) << 8) | (red & 0xFF);
     }
 
     private static NativeImage readImage(Resource resource) throws IOException {

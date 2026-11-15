@@ -64,3 +64,10 @@ mandatory = true
 versionRange = "${hptlib_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "tinkers_meat_shredder"
+mandatory = true
+versionRange = "[0.0.1,)"
+ordering = "AFTER"
+side = "BOTH"

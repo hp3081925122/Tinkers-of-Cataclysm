@@ -1,5 +1,5 @@
 {
-  "color": "FFA95BE0",
+  "color": "FF8898A1",
   "fallbacks": [
     "metal"
   ],
@@ -25,13 +25,13 @@
       "color_mapping": {
         "type": "tconstruct:grey_to_color",
         "palette": [
-          { "color": "FF190A25", "grey": 0 },
-          { "color": "FF2E1642", "grey": 63 },
-          { "color": "FF4C2468", "grey": 102 },
-          { "color": "FF7939A6", "grey": 140 },
-          { "color": "FFA95BE0", "grey": 178 },
-          { "color": "FFD9B5F4", "grey": 216 },
-          { "color": "FFF0DFFF", "grey": 255 }
+          { "color": "FF1E2021", "grey": 0 },
+          { "color": "FF33383F", "grey": 63 },
+          { "color": "FF454E5C", "grey": 102 },
+          { "color": "FF5C6575", "grey": 140 },
+          { "color": "FF6E7786", "grey": 178 },
+          { "color": "FF8898A1", "grey": 216 },
+          { "color": "FFE83B3B", "grey": 255 }
         ]
       }
     }

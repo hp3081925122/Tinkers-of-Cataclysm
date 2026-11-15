@@ -164,6 +164,9 @@ dependencies {
     implementation fg.deobf("curse.maven:mantle-74924:8809819")
     implementation fg.deobf("curse.maven:curios-309927:6418456")
     implementation fg.deobf("curse.maven:lionfish-api-1001614:8095554")
+    implementation fg.deobf("curse.maven:tinkers-meat-shredder-1697055:9204327")
+    // TIC Meat Shredder 在开发运行环境中需要 GeckoLib 前置。
+    runtimeOnly fg.deobf("curse.maven:geckolib-388172:7025129")
     // 直接关联本地 HPTlib，供后续共用的匠魂和 JEI 代码使用。
     implementation "org.hp.hptlib:hptlib:${hptlib_version}"
 

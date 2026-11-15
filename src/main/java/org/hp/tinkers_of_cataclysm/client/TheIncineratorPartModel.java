@@ -9,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 public class TheIncineratorPartModel extends AdvancedEntityModel<Entity> {
     public enum Part {
         BLADE,
+        BLADE_ONLY,
         PLATE,
         HANDLE_GRIP,
         HANDLE_POMMEL,
@@ -36,7 +37,7 @@ public class TheIncineratorPartModel extends AdvancedEntityModel<Entity> {
         if (part == Part.HANDLE_POMMEL || part == Part.FULL) {
             this.root.setTextureOffset(49, 53).addBox(-2.5F, -11.0F, -2.5F, 5.0F, 2.0F, 5.0F, 0.0F, false);
         }
-        if (part == Part.BLADE || part == Part.FULL) {
+        if (part == Part.BLADE || part == Part.BLADE_ONLY || part == Part.FULL) {
             this.root.setTextureOffset(0, 0).addBox(0.0F, -66.0F, -6.5F, 0.0F, 40.0F, 13.0F, 0.0F, false);
             this.root.setTextureOffset(27, 0).addBox(-0.5F, -66.0F, -3.5F, 1.0F, 40.0F, 7.0F, 0.0F, false);
         }
@@ -45,7 +46,7 @@ public class TheIncineratorPartModel extends AdvancedEntityModel<Entity> {
         this.blade.setRotationPoint(0.0F, -66.0F, 0.0F);
         this.root.addChild(this.blade);
         setRotationAngle(this.blade, -0.7854F, 0.0F, 0.0F);
-        if (part == Part.BLADE || part == Part.FULL) {
+        if (part == Part.BLADE || part == Part.BLADE_ONLY || part == Part.FULL) {
             this.blade.setTextureOffset(0, 0).addBox(-0.5F, -2.5F, -2.5F, 1.0F, 5.0F, 5.0F, -0.01F, false);
         }
 
@@ -53,7 +54,7 @@ public class TheIncineratorPartModel extends AdvancedEntityModel<Entity> {
         this.blade2.setRotationPoint(0.0F, -66.0F, 0.0F);
         this.root.addChild(this.blade2);
         setRotationAngle(this.blade2, -0.7854F, 0.0F, 0.0F);
-        if (part == Part.BLADE || part == Part.FULL) {
+        if (part == Part.BLADE || part == Part.BLADE_ONLY || part == Part.FULL) {
             this.blade2.setTextureOffset(35, 39).addBox(0.0F, -4.5F, -4.5F, 0.0F, 9.0F, 9.0F, 0.0F, false);
         }
 

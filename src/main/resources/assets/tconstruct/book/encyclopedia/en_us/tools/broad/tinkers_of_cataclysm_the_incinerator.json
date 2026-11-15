@@ -2,19 +2,44 @@
   "tool": "tinkers_of_cataclysm:the_incinerator",
   "text": [
     {
-      "text": "The Incinerator is a heavy broad greatsword with extended entity reach, sweeping strikes, and shield-disabling power."
+      "text": "Broad greatsword with +2 reach, sweep, and shield disable. Charge right-click for ten Flame Strikes.",
+      "linebreak": true
     },
     {
-      "text": "Hold right-click and release to summon ten Flame Strikes ahead whose damage scales with total attack damage. Crafting the blade or large plate from Ignitium activates Soul Fire Resonance, shortening charge time, boosting strike damage, and protecting drops from explosions.",
-      "paragraph": true
+      "text": "Hover: "
+    },
+    {
+      "text": "[Flame Strike]",
+      "color": "dark_red",
+      "underlined": true,
+      "tooltip": [
+        "§6Flame Strike (Hold Right-Click)",
+        "§7Charge 3.0s and release to summon 10 strikes.",
+        "§7Scales with Attack Damage (+2%/s max HP burn).",
+        "§8May burn ground drops; sneak + use for modifiers."
+      ]
+    },
+    {
+      "text": " "
+    },
+    {
+      "text": "[Soul Fire]",
+      "color": "dark_aqua",
+      "underlined": true,
+      "tooltip": [
+        "§bSoul Fire Resonance (Ignitium Part)",
+        "§7Craft the blade or large plate from Ignitium:",
+        "§7+20% strike damage, -1.0s charge/part (min 1.5s).",
+        "§8Cyan Soul Fire never destroys ground drops."
+      ]
     }
   ],
   "properties": [
     "+5.0 Attack Damage",
     "150% Attack Multiplier",
     "1.4 Attack Speed",
-    "350% Durability Multiplier",
-    "+2.0 Entity Reach & Shield Disable",
-    "Scaling Flame Strike (Ignitium Soul Fire)"
+    "350% Durability",
+    "+2.0 Entity Reach",
+    "Disables Shields"
   ]
 }

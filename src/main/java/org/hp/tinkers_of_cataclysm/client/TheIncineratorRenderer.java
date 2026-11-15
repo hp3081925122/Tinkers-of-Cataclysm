@@ -54,7 +54,10 @@ public final class TheIncineratorRenderer extends BlockEntityWithoutLevelRendere
             this.fullModel.setupAnim(null, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
 
             VertexConsumer accentBuffer = ItemRenderer.getFoilBufferDirect(
-                    bufferSource, RenderType.entityCutoutNoCull(TheIncineratorRuntimeTextures.getAccentTexture()), false, foil);
+                    bufferSource,
+                    RenderType.entityCutoutNoCull(TheIncineratorRuntimeTextures.getAccentTexture(soulResonance)),
+                    false,
+                    foil);
             this.fullModel.renderToBuffer(poseStack, accentBuffer, packedLight, packedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
 
             VertexConsumer glowBuffer = ItemRenderer.getFoilBufferDirect(
@@ -62,7 +65,7 @@ public final class TheIncineratorRenderer extends BlockEntityWithoutLevelRendere
             if (soulResonance) {
                 this.fullModel.renderToBuffer(poseStack, glowBuffer, LightTexture.FULL_BRIGHT, packedOverlay, 0.45F, 0.92F, 1.0F, 1.0F);
             } else {
-                this.fullModel.renderToBuffer(poseStack, glowBuffer, LightTexture.FULL_BRIGHT, packedOverlay, 1.0F, 0.90F, 0.58F, 1.0F);
+                this.fullModel.renderToBuffer(poseStack, glowBuffer, LightTexture.FULL_BRIGHT, packedOverlay, 1.0F, 0.72F, 0.35F, 1.0F);
             }
         }
 

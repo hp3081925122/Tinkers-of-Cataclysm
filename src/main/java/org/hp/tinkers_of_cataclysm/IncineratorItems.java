@@ -5,10 +5,10 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.RegistryObject;
+import org.hp.tinkers_of_cataclysm.item.IncineratorBladeItem;
 import org.hp.tinkers_of_cataclysm.item.TheIncineratorItem;
 import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
 import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
-import slimeknights.tconstruct.library.tools.part.ToolPartItem;
 import slimeknights.tconstruct.smeltery.TinkerSmeltery;
 import slimeknights.tconstruct.tools.TinkerToolParts;
 import slimeknights.tconstruct.tools.TinkerTools;
@@ -18,9 +18,9 @@ public final class IncineratorItems {
     public static final ToolDefinition THE_INCINERATOR_DEFINITION = ToolDefinition.create(
             ResourceLocation.fromNamespaceAndPath(Tinkers_of_cataclysm.MODID, "the_incinerator"));
 
-    public static final RegistryObject<ToolPartItem> INCINERATOR_BLADE = GatlingItems.ITEMS.register(
+    public static final RegistryObject<IncineratorBladeItem> INCINERATOR_BLADE = GatlingItems.ITEMS.register(
             "incinerator_blade",
-            () -> new ToolPartItem(new Item.Properties().fireResistant(), HeadMaterialStats.ID));
+            () -> new IncineratorBladeItem(new Item.Properties().fireResistant(), HeadMaterialStats.ID));
 
     public static final RegistryObject<TheIncineratorItem> THE_INCINERATOR = GatlingItems.ITEMS.register(
             "the_incinerator",

@@ -2,19 +2,44 @@
   "tool": "tinkers_of_cataclysm:laser_gatling",
   "text": [
     {
-      "text": "Modular rapid-fire laser gatling powered by Redstone Dust."
+      "text": "Modular rapid-fire laser gatling powered by Redstone. Hold right-click to fire piercing beams.",
+      "linebreak": true
     },
     {
-      "text": "Projectile Damage sets base damage; Velocity scales damage and beam speed; Draw Speed affects fire rate and reload; Accuracy reduces spread.",
-      "paragraph": true
+      "text": "Hover: "
+    },
+    {
+      "text": "[Redstone]",
+      "color": "dark_red",
+      "underlined": true,
+      "tooltip": [
+        "§cRedstone Charge & Reload",
+        "§7Each Redstone Dust grants 50 laser shots.",
+        "§7Auto-reloads from inventory or right-click in GUI.",
+        "§8Reload cooldown scales down with Draw Speed."
+      ]
+    },
+    {
+      "text": "  "
+    },
+    {
+      "text": "[Scaling]",
+      "color": "dark_blue",
+      "underlined": true,
+      "tooltip": [
+        "§bRanged Stat Scaling",
+        "§7Damage scales with Projectile Power x Velocity.",
+        "§7Velocity boosts speed; Draw Speed boosts fire rate.",
+        "§8Accuracy tightens spread; supports Multishot."
+      ]
     }
   ],
   "properties": [
-    "5.0 Projectile Damage",
+    "5.0 Projectile Power",
     "1.1 Draw Speed",
     "1.00 Velocity",
     "0.85 Accuracy",
     "1.0 Attack Speed",
-    "200% Durability Multiplier"
+    "200% Durability"
   ]
 }

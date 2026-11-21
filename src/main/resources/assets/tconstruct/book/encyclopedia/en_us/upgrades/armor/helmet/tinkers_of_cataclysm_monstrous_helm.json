@@ -1,0 +1,18 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:monstrous_helm",
+    "text":  [
+                 {
+                     "text":  "When your health drops to or below 50%, blasts nearby creatures away with 50% of your attack damage and grants the Monstrous effect for 10 seconds."
+                 },
+                 {
+                     "text":  "Has a 17.5-second cooldown.",
+                     "paragraph":  true
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "Helmets only",
+                    "Single level",
+                    "Requires 1 upgrade slot"
+                ]
+}

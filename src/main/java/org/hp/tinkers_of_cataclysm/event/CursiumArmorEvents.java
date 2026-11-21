@@ -93,6 +93,7 @@ public final class CursiumArmorEvents {
         Vec3 currentVelocity = player.getDeltaMovement();
         player.setDeltaMovement(currentVelocity.x + velocityX, 0.4D, currentVelocity.z + velocityZ);
         player.hasImpulse = true;
+        player.hurtMarked = true;
         player.getCooldowns().addCooldown(ModItems.CURSIUM_BOOTS.get(), BOOTS_COOLDOWN);
     }
 

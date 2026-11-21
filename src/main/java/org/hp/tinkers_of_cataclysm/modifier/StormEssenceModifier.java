@@ -21,6 +21,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import slimeknights.tconstruct.tools.entity.ThrownTool;
+import slimeknights.tconstruct.tools.entity.ToolProjectile;
 
 /** 为匠魂投掷物复刻灾变掣雷巨锤的雷暴命中效果。 */
 public class StormEssenceModifier extends Modifier implements ProjectileHitModifierHook {
@@ -72,7 +73,8 @@ public class StormEssenceModifier extends Modifier implements ProjectileHitModif
 
     /** 只为匠魂投掷词条生成灾变原生雷暴实体，避免影响普通弓箭等其他投射物。 */
     private static void spawnStorm(Projectile projectile, Vec3 hitPosition, LivingEntity shooter) {
-        if (!(projectile instanceof ThrownTool) || shooter == null || projectile.level().isClientSide) {
+        if ((!(projectile instanceof ThrownTool) && !(projectile instanceof ToolProjectile))
+                || shooter == null || projectile.level().isClientSide) {
             return;
         }
 

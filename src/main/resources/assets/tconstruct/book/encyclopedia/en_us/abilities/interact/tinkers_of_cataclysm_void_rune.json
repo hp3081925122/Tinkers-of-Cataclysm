@@ -1,0 +1,13 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:void_rune",
+    "text":  [
+                 {
+                     "text":  "Right-click a block or the air to summon a 7-way fan of erupting Void Runes ahead of you."
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "Single level",
+                    "Requires 1 ability slot"
+                ]
+}

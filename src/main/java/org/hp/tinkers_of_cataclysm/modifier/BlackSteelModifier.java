@@ -31,6 +31,7 @@ import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import slimeknights.tconstruct.tools.entity.ThrownTool;
+import slimeknights.tconstruct.tools.entity.ToolProjectile;
 
 import java.util.List;
 
@@ -88,7 +89,8 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
     private static void triggerProjectileEffect(Projectile projectile, Vec3 hitPosition,
                                                 LivingEntity shooter, int weaponLevel) {
         boolean isLaser = projectile instanceof Laser_Beam_Entity;
-        if (!(projectile instanceof AbstractArrow) && !(projectile instanceof ThrownTool) && !isLaser) {
+        if (!(projectile instanceof AbstractArrow) && !(projectile instanceof ThrownTool)
+                && !(projectile instanceof ToolProjectile) && !isLaser) {
             return;
         }
         if (shooter == null || projectile.level().isClientSide) {
@@ -135,7 +137,10 @@ public class BlackSteelModifier extends Modifier implements MeleeHitModifierHook
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area,
                 target -> target != attacker && target.isAlive());
         for (LivingEntity target : targets) {
+            int previousInvulnerableTime = target.invulnerableTime;
+            target.invulnerableTime = 0;
             target.hurt(level.damageSources().mobAttack(attacker), damage);
+            target.invulnerableTime = previousInvulnerableTime;
         }
     }
 

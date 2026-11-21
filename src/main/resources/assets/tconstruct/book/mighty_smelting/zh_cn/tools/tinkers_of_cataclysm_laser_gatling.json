@@ -1,0 +1,17 @@
+{
+    "tool":  "tinkers_of_cataclysm:laser_gatling",
+    "text":  [
+                 {
+                     "text":  "以红石粉充能的模块化高速激光机枪，长按右键即可倾泻穿透激光束。"
+                 },
+                 {
+                     "text":  "受箭矢威力、初速、拉弓速度与精准度加成，并支持多重射击。",
+                     "paragraph":  true
+                 }
+             ],
+    "properties":  [
+                       "红石充能高速连射",
+                       "穿透激光束",
+                       "支持多重射击"
+                   ]
+}

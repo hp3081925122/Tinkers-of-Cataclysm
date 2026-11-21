@@ -1,0 +1,18 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:monstrous_helm",
+    "text":  [
+                 {
+                     "text":  "生命值不高于最大生命值一半时，对周围生物造成 50% 攻击力伤害并击退，同时获得 10 秒恶兽增益。"
+                 },
+                 {
+                     "text":  "触发后进入 17.5 秒冷却。",
+                     "paragraph":  true
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "仅限头盔",
+                    "仅限 1 级",
+                    "需要 1 个升级槽"
+                ]
+}

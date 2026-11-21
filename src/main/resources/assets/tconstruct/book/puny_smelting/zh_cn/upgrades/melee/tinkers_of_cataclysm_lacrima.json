@@ -1,0 +1,13 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:lacrima",
+    "text":  [
+                 {
+                     "text":  "近战命中时在目标位置召唤雷霆，额外造成 3 + 20% 玩家攻击力的雷电伤害，不会引燃方块或销毁掉落物。"
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "仅限 1 级",
+                    "需要 1 个升级槽"
+                ]
+}

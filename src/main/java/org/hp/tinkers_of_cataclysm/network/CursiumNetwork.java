@@ -25,5 +25,9 @@ public final class CursiumNetwork {
                 CursiumArmorAbilityPacket::encode,
                 CursiumArmorAbilityPacket::decode,
                 CursiumArmorAbilityPacket::handle);
+        CHANNEL.registerMessage(1, AncientSpearSwingPacket.class,
+                AncientSpearSwingPacket::encode,
+                AncientSpearSwingPacket::decode,
+                AncientSpearSwingPacket::handle);
     }
 }

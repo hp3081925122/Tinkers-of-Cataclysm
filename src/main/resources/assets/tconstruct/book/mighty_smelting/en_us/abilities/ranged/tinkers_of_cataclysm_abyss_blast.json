@@ -1,0 +1,17 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:abyss_blast",
+    "text":  [
+                 {
+                     "text":  "When a thrown projectile, arrow, or gatling laser hits a block or creature, summons an Abyss Blast."
+                 },
+                 {
+                     "text":  "Thrown tools deal damage equal to attack damage; arrows, thrown ammo, and lasers deal 30% of their damage (1s cooldown for lasers).",
+                     "paragraph":  true
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "Single level",
+                    "Requires 1 ability slot"
+                ]
+}

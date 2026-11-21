@@ -1,0 +1,13 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:abyssal_sacrifice",
+    "text":  [
+                 {
+                     "text":  "Inflicts Abyssal Curse on targets hit by melee attacks for 5 seconds, matching the modifier level."
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "Maximum of 5 levels",
+                    "Requires 1 upgrade slot per level"
+                ]
+}

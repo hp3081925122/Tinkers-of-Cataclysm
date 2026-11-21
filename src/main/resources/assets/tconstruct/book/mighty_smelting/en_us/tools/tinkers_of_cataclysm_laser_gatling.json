@@ -1,0 +1,17 @@
+{
+    "tool":  "tinkers_of_cataclysm:laser_gatling",
+    "text":  [
+                 {
+                     "text":  "A modular rapid-fire laser gatling powered by Redstone Dust. Hold right-click to unleash piercing laser beams."
+                 },
+                 {
+                     "text":  "Scales with Projectile Power, Velocity, Draw Speed, Accuracy, and supports Multishot.",
+                     "paragraph":  true
+                 }
+             ],
+    "properties":  [
+                       "Redstone-Powered Rapid Fire",
+                       "Piercing Laser Beams",
+                       "Supports Multishot"
+                   ]
+}

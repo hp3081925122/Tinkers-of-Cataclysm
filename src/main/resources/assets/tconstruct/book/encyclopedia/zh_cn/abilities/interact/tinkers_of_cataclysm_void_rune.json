@@ -1,0 +1,13 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:void_rune",
+    "text":  [
+                 {
+                     "text":  "右键方块或空气时，在前方召唤 7 道扇形延伸的虚空符文。"
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "仅限 1 级",
+                    "需要 1 个能力槽"
+                ]
+}

@@ -1,0 +1,17 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:storm_essence",
+    "text":  [
+                 {
+                     "text":  "When a thrown tool or thrown ammo hits a block or creature, summons a central lightning storm (100% attack damage) and 8 radiating ground arcs (40% attack damage)."
+                 },
+                 {
+                     "text":  "Has a 1-second cooldown; pair with Throwing on melee/harvest tools.",
+                     "paragraph":  true
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "Single level",
+                    "Requires 1 upgrade slot"
+                ]
+}

@@ -1,0 +1,17 @@
+{
+    "tool":  "tinkers_of_cataclysm:tidal_claws",
+    "text":  [
+                 {
+                     "text":  "Abyssal broad claws built for chaining attacks and mobility. Left-click launches Tidal Tentacles; right-click fires a Tidal Hook."
+                 },
+                 {
+                     "text":  "Sneak and right-click to trigger active modifiers.",
+                     "paragraph":  true
+                 }
+             ],
+    "properties":  [
+                       "Chaining Tidal Tentacles",
+                       "30-Block Grapple Hook",
+                       "Supports Splitting Upgrade"
+                   ]
+}

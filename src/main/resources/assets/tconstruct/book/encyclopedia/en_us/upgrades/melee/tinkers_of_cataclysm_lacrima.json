@@ -1,0 +1,13 @@
+{
+    "modifier_id":  "tinkers_of_cataclysm:lacrima",
+    "text":  [
+                 {
+                     "text":  "Melee hits summon a visual lightning bolt on the target, dealing 3 + 20% of your attack damage as bonus lightning damage."
+                 }
+             ],
+    "more_text_space":  true,
+    "effects":  [
+                    "Single level",
+                    "Requires 1 upgrade slot"
+                ]
+}

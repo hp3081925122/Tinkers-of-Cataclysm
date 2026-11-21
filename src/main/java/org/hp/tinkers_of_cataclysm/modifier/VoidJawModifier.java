@@ -115,8 +115,8 @@ public class VoidJawModifier extends Modifier implements ProjectileHitModifierHo
     /** 复刻灾变虚空散射箭按命中面的向量旋转。 */
     private static Vec3 transformVector(Vec3 vector, Direction direction) {
         return switch (direction) {
-            case DOWN -> vector;
-            case UP -> vector.multiply(0.0D, -1.0D, 0.0D);
+            case UP -> vector;
+            case DOWN -> vector.multiply(1.0D, -1.0D, 1.0D);
             case NORTH -> new Vec3(vector.z, vector.x, -vector.y);
             case SOUTH -> new Vec3(vector.z, vector.x, vector.y);
             case WEST -> new Vec3(-vector.y, vector.z, vector.x);

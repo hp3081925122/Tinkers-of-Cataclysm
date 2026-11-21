@@ -1,0 +1,17 @@
+{
+    "tool":  "tinkers_of_cataclysm:tidal_claws",
+    "text":  [
+                 {
+                     "text":  "兼具连锁攻击与机动性的深渊巨爪。左键发射连锁潮汐触手，右键射出潮汐抓钩。"
+                 },
+                 {
+                     "text":  "潜行右键可触发其他主动强化词条。",
+                     "paragraph":  true
+                 }
+             ],
+    "properties":  [
+                       "连锁潮汐触手",
+                       "30 格潮汐抓钩",
+                       "支持专属分裂强化"
+                   ]
+}

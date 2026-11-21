@@ -49,9 +49,11 @@ public class LacrimaModifier extends Modifier implements MeleeHitModifierHook {
         lightning.setVisualOnly(true);
         level.addFreshEntity(lightning);
 
-        // 伤害由词条手动施加，因为仅显示雷霆不会执行原版雷霆伤害。
         float thunderDamage = 3.0F
                 + (float) (attacker.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.2D);
+        int previousInvulnerableTime = target.invulnerableTime;
+        target.invulnerableTime = 0;
         target.hurt(target.damageSources().lightningBolt(), thunderDamage);
+        target.invulnerableTime = previousInvulnerableTime;
     }
 }

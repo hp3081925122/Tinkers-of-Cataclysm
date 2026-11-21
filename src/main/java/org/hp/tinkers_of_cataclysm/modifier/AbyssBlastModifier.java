@@ -15,9 +15,11 @@ import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
+import slimeknights.tconstruct.library.modifiers.entity.ProjectileWithPower;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import slimeknights.tconstruct.tools.entity.ThrownTool;
+import slimeknights.tconstruct.tools.entity.ToolProjectile;
 
 /** 为匠魂远程和投掷工具召唤灾变深渊冲击波。 */
 public class AbyssBlastModifier extends Modifier implements ProjectileHitModifierHook {
@@ -56,8 +58,8 @@ public class AbyssBlastModifier extends Modifier implements ProjectileHitModifie
         }
 
         float damage;
-        if (projectile instanceof AbstractArrow arrow) {
-            damage = (float) (arrow.getBaseDamage() * ARROW_DAMAGE_MULTIPLIER);
+        if (projectile instanceof ThrownTool) {
+            damage = (float) shooter.getAttributeValue(Attributes.ATTACK_DAMAGE);
         } else if (projectile instanceof Laser_Beam_Entity laser) {
             long gameTime = level.getGameTime();
             long lastLaser = shooter.getPersistentData().getLong(LAST_LASER_TRIGGER_KEY);
@@ -66,8 +68,14 @@ public class AbyssBlastModifier extends Modifier implements ProjectileHitModifie
             }
             shooter.getPersistentData().putLong(LAST_LASER_TRIGGER_KEY, gameTime);
             damage = laser.getDamage() * ARROW_DAMAGE_MULTIPLIER;
-        } else if (projectile instanceof ThrownTool) {
-            damage = (float) shooter.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        } else if (projectile instanceof AbstractArrow arrow) {
+            damage = (float) (arrow.getBaseDamage() * ARROW_DAMAGE_MULTIPLIER);
+        } else if (projectile instanceof ToolProjectile) {
+            if (projectile instanceof ProjectileWithPower withPower && withPower.getPower() > 0.0F) {
+                damage = withPower.getPower() * ARROW_DAMAGE_MULTIPLIER;
+            } else {
+                damage = (float) (shooter.getAttributeValue(Attributes.ATTACK_DAMAGE) * ARROW_DAMAGE_MULTIPLIER);
+            }
         } else {
             return;
         }

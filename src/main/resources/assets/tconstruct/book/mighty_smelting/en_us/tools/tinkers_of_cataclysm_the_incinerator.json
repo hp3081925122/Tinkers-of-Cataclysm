@@ -1,0 +1,18 @@
+{
+    "tool":  "tinkers_of_cataclysm:the_incinerator",
+    "text":  [
+                 {
+                     "text":  "A heavy blazing greatsword with extended reach, sweeping attacks, and shield breaking. Hold right-click to unleash ten Flame Strikes."
+                 },
+                 {
+                     "text":  "Craft with Ignitium parts to awaken Soul Fire Resonance for faster charge, bonus damage, and drop-safe blasts.",
+                     "paragraph":  true
+                 }
+             ],
+    "properties":  [
+                       "High Damage Greatsword",
+                       "+2.0 Entity Reach",
+                       "Disables Shields",
+                       "Charged Flame Strikes"
+                   ]
+}

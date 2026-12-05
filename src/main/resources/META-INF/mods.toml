@@ -59,9 +59,9 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
-modId = "hptlib"
+modId = "hpslib"
 mandatory = true
-versionRange = "${hptlib_version_range}"
+versionRange = "${hpslib_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 

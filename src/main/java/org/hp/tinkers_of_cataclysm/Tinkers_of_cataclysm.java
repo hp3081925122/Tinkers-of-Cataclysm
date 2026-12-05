@@ -5,7 +5,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraft.resources.ResourceLocation;
 import com.github.L_Ender.cataclysm.init.ModTag;
-import org.hp.hptlib.structure.StructureEyeRegistry;
+import org.hp.hpslib.tinkers.structure.StructureEyeRegistry;
 import org.hp.tinkers_of_cataclysm.modifier.CursiumBowModifier;
 import org.hp.tinkers_of_cataclysm.modifier.CursiumArmorModifier;
 import org.hp.tinkers_of_cataclysm.modifier.AbyssBlastModifier;
@@ -96,7 +96,7 @@ public class Tinkers_of_cataclysm {
         TidalClawsItems.register(modEventBus);
         IncineratorItems.register(modEventBus);
         modEventBus.addListener(this::registerModifiers);
-        // 将灾变的定位眼睛和结构标签加入 HPTlib 的通用注册表。
+        // 将灾变的定位眼睛和结构标签加入 HPSlib 的通用注册表。
         StructureEyeRegistry.register(new ResourceLocation("cataclysm", "mech_eye"), ModTag.EYE_OF_MECH_LOCATED,
                 "structure_eye.tinkers_of_cataclysm.target.mech_eye");
         StructureEyeRegistry.register(new ResourceLocation("cataclysm", "flame_eye"), ModTag.EYE_OF_FLAME_LOCATED,
